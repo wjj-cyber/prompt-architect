@@ -60,6 +60,8 @@ class ValidateSkillTests(unittest.TestCase):
         cases = validate_skill.check_evals(ROOT, errors)
         hits = validate_skill.check_privacy(ROOT, errors, warnings)
         validate_skill.check_strict(ROOT, errors, warnings)
+        validate_skill.check_spec_conformance(ROOT, errors, warnings)
+        validate_skill.check_index_sync(ROOT, errors)
         self.assertEqual(errors, [])
         self.assertGreater(links, 10)
         self.assertEqual(cases, 22)

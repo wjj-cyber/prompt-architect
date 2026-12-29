@@ -60,6 +60,8 @@
 ├── examples/                     # 端到端案例（需求 → 成品提示词 → 门禁核对）
 ├── scripts/                      # 零依赖 Python 3 工具（含质量断言执行器）
 ├── evals/                        # 触发词测试集 + 质量断言集
+├── index.json                    # 机器可读目录（由 scripts/build_index.py 生成）
+├── LEARNING-PATH.md              # 7 天学习路径
 ├── tests/test_scripts.py         # 脚本单元测试
 ├── REFERENCES.md                 # 开源项目参考与致谢
 ├── SECURITY.md / CODE_OF_CONDUCT.md / CITATION.cff / .editorconfig
@@ -94,7 +96,11 @@ python scripts/prompt_library.py --patterns
 python scripts/prompt_library.py --pattern PAT-A01
 python scripts/prompt_library.py --lexicon visual --keyword 逆光
 
-# 7. 运行单元测试
+# 7. 重建 / 校验机器可读目录 index.json
+python scripts/build_index.py
+python scripts/build_index.py --check
+
+# 8. 运行单元测试
 python -m unittest discover -s tests -v
 ```
 
@@ -102,6 +108,7 @@ python -m unittest discover -s tests -v
 
 ## 版本
 
+- **v1.9.0**（2026-12-29）：对齐官方 Agent Skills 规范（frontmatter 字段、规范一致性校验），新增机器可读目录 `index.json` 与 `LEARNING-PATH.md`。
 - **v1.8.0**（2026-12-29）：新增设计品味手册、陈词滥调对照表、`DESIGN.md` 模板与 12 条设计审美成品，成品库扩至 144 条。
 - **v1.7.0**（2026-12-29）：新增审美体系（原则/构图/色板/字体排版/艺术指导/10 维评分卡）、12 套审美风格预设与审美案例，成品库扩至 132 条。
 - **v1.6.0**（2026-12-29）：新增画风库（100+ 风格）、AIGC 场景库（10 类交付）、工作流手册（22 条任务链），成品提示词扩至 120 条。

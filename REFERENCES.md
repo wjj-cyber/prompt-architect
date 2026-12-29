@@ -18,6 +18,16 @@
 | [bergside/awesome-design-skills](https://github.com/bergside/awesome-design-skills) | 4.2k | MIT | 设计风格分类法（极简 / 编辑风 / 新粗野 / 玻璃拟态 / 陶土色等） |
 | [goabstract/Awesome-Design-Tools](https://github.com/goabstract/Awesome-Design-Tools) | 42.4k | MIT | 设计工具与资源脉络 |
 | [catppuccin/catppuccin](https://github.com/catppuccin/catppuccin) / [nordtheme/nord](https://github.com/nordtheme/nord) | 20.1k / 6.9k | MIT | 低饱和配色体系的命名与色阶组织方式 |
+| [anthropics/skills](https://github.com/anthropics/skills) | 213k | — | 官方 Agent Skills 仓库：目录约定、模板、`agentskills.io/specification` 规范入口 |
+| [openai/openai-cookbook](https://github.com/openai/openai-cookbook) | 79k | MIT | 官方指南与示例的章节组织方式 |
+| [anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks) | 57k | MIT | 配方式案例结构（场景 → 代码 → 要点） |
+| [anthropics/prompt-eng-interactive-tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial) | 41k | — | 互动教程的章节节奏与练习设计（对应 `LEARNING-PATH.md`） |
+| [openai/skills](https://github.com/openai/skills) | 31k | — | 技能目录的 `.curated` / `.system` 分层与目录组织 |
+| [google/skills](https://github.com/google/skills) | 28k | Apache-2.0 | 机器可读 `index.json` 目录（生成器 + 条目 schema，对应 `scripts/build_index.py`） |
+| [google-gemini/cookbook](https://github.com/google-gemini/cookbook) | 18k | Apache-2.0 | Gemini 官方示例与指南结构 |
+| [meta-llama/llama-cookbook](https://github.com/meta-llama/llama-cookbook) | 18.6k | MIT | 模型使用配方与场景索引 |
+| [microsoft/generative-ai-for-beginners](https://github.com/microsoft/generative-ai-for-beginners) | 126k | MIT | 课程化学习路径与练习设计 |
+| [xai-org/grok-prompts](https://github.com/xai-org/grok-prompts) | 4.8k | AGPL-3.0 | 官方系统提示的模板化组织方式 |
 
 ## 已落地到本项目
 

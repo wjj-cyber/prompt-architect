@@ -1,6 +1,12 @@
 ---
 name: prompt-architect
 description: "提示词架构师：把创作需求写成导演级、制作级的提示词，并陪用户把灵感聊出来。当用户处于三类场景时应使用本技能：①不知道做什么、想找创意（帮定题材/画风/材质，给 3+1 个方向）；②只有文字想法、没有参考图（主动问清关键信息，边问边给草稿）；③给了参考图/首帧/视频/音频（提取视觉/运动/声音 DNA，升级提示词）。凡是在写、改、审 prompt 或提示词时应使用本技能：视频生成（可灵、即梦、Veo、Sora、Runway）、图像生成（Midjourney、Flux、Stable Diffusion）、LLM 系统提示词与人设（GLM、GPT、Claude 等）、小说/长文与报告文案提示词。用户不提'提示词'也应触发：说'不知道拍什么''帮我出个创意''该怎么描述''出图手崩/视频糊/风格不对，帮我改'、贴 prompt 求评价。内置十层架构与'先立宪、再演戏'方法论，以及可复用的模板与自检脚本。"
+license: MIT
+compatibility: Optional Python 3.8+ for bundled scripts; no network or OS-specific access required.
+metadata:
+  author: wjj-cyber
+  version: "1.9.0"
+  spec: agentskills.io/specification
 agent_created: true
 ---
 

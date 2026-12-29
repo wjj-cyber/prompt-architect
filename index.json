@@ -1,0 +1,2159 @@
+{
+  "generator": "scripts/build_index.py (do not edit by hand)",
+  "name": "prompt-architect",
+  "version": "1.9.0",
+  "spec": "agentskills.io/specification",
+  "counts": {
+    "prompts": 144,
+    "patterns": 30,
+    "lexicons": 11,
+    "workflows": 1,
+    "templates": 8,
+    "examples": 5,
+    "scripts": 6
+  },
+  "lexicons": [
+    {
+      "name": "aesthetics",
+      "title": "审美原则库",
+      "path": "assets/lexicon/aesthetics.md"
+    },
+    {
+      "name": "anti-pattern-words",
+      "title": "空泛词 → 可执行指令 替换表",
+      "path": "assets/lexicon/anti-pattern-words.md"
+    },
+    {
+      "name": "audio",
+      "title": "声音词库（中英对照 · 视频模型专属）",
+      "path": "assets/lexicon/audio.md"
+    },
+    {
+      "name": "compositions",
+      "title": "构图库（24 种 · 中英对照 + 写法）",
+      "path": "assets/lexicon/compositions.md"
+    },
+    {
+      "name": "design-cliches",
+      "title": "设计陈词滥调与替代方案",
+      "path": "assets/lexicon/design-cliches.md"
+    },
+    {
+      "name": "narrative",
+      "title": "叙事与创意词库",
+      "path": "assets/lexicon/narrative.md"
+    },
+    {
+      "name": "palettes",
+      "title": "配色库（30 套命名色板）",
+      "path": "assets/lexicon/palettes.md"
+    },
+    {
+      "name": "scenes",
+      "title": "AIGC 场景与交付类型库",
+      "path": "assets/lexicon/scenes.md"
+    },
+    {
+      "name": "styles",
+      "title": "画风词库（中英对照 · 6 大维度）",
+      "path": "assets/lexicon/styles.md"
+    },
+    {
+      "name": "typography",
+      "title": "字体与排版审美",
+      "path": "assets/lexicon/typography.md"
+    },
+    {
+      "name": "visual",
+      "title": "视觉词库（中英对照 · 可直接取用）",
+      "path": "assets/lexicon/visual.md"
+    }
+  ],
+  "workflows": [
+    {
+      "name": "aigc-playbook",
+      "path": "assets/workflows/aigc-playbook.md"
+    }
+  ],
+  "templates": [
+    "assets/templates/design-md.md",
+    "assets/templates/image.md",
+    "assets/templates/longform.md",
+    "assets/templates/moodboard.md",
+    "assets/templates/report.md",
+    "assets/templates/run-log.md",
+    "assets/templates/system-prompt.md",
+    "assets/templates/video.md"
+  ],
+  "examples": [
+    "examples/01-video-pov.md",
+    "examples/02-image-poster.md",
+    "examples/03-system-prompt.md",
+    "examples/04-art-direction.md",
+    "examples/05-design-taste.md"
+  ],
+  "scripts": [
+    "build_index.py",
+    "check_prompt.py",
+    "eval_quality.py",
+    "eval_trigger.py",
+    "prompt_library.py",
+    "validate_skill.py"
+  ],
+  "patterns": [
+    {
+      "id": "PAT-A01",
+      "title": "观点提取与证据分层",
+      "category": "analysis",
+      "purpose": "把长文拆成观点、证据与建议，并标注依据强弱",
+      "file": "assets/patterns/analysis/pat-a01.md"
+    },
+    {
+      "id": "PAT-A02",
+      "title": "五问归因",
+      "category": "analysis",
+      "purpose": "连续追问五层，找到问题根因而非症状",
+      "file": "assets/patterns/analysis/pat-a02.md"
+    },
+    {
+      "id": "PAT-A03",
+      "title": "决策矩阵",
+      "category": "analysis",
+      "purpose": "多方案按统一标准打分并给出推荐",
+      "file": "assets/patterns/analysis/pat-a03.md"
+    },
+    {
+      "id": "PAT-A04",
+      "title": "反向论证",
+      "category": "analysis",
+      "purpose": "先找反对意见，再判断是否成立",
+      "file": "assets/patterns/analysis/pat-a04.md"
+    },
+    {
+      "id": "PAT-A05",
+      "title": "风险清单",
+      "category": "analysis",
+      "purpose": "按概率与影响分级列出风险与预案",
+      "file": "assets/patterns/analysis/pat-a05.md"
+    },
+    {
+      "id": "PAT-A06",
+      "title": "竞品拆解",
+      "category": "analysis",
+      "purpose": "按同一维度横向对比多个对象",
+      "file": "assets/patterns/analysis/pat-a06.md"
+    },
+    {
+      "id": "PAT-A07",
+      "title": "假设检验",
+      "category": "analysis",
+      "purpose": "把模糊判断转成可证伪的假设与检验方法",
+      "file": "assets/patterns/analysis/pat-a07.md"
+    },
+    {
+      "id": "PAT-A08",
+      "title": "复盘归因",
+      "category": "analysis",
+      "purpose": "按时间线还原、归因到层、只提一条下次改进",
+      "file": "assets/patterns/analysis/pat-a08.md"
+    },
+    {
+      "id": "PAT-C01",
+      "title": "三幕拆解",
+      "category": "creative",
+      "purpose": "把题材拆成起承转合与转折点",
+      "file": "assets/patterns/creative/pat-c01.md"
+    },
+    {
+      "id": "PAT-C02",
+      "title": "分镜切分",
+      "category": "creative",
+      "purpose": "把叙事按生成单元切成可执行镜头",
+      "file": "assets/patterns/creative/pat-c02.md"
+    },
+    {
+      "id": "PAT-C03",
+      "title": "角色设定卡",
+      "category": "creative",
+      "purpose": "建立可逐字复用的身份锚",
+      "file": "assets/patterns/creative/pat-c03.md"
+    },
+    {
+      "id": "PAT-C04",
+      "title": "场景氛围板",
+      "category": "creative",
+      "purpose": "把抽象氛围翻成光、色、物、声",
+      "file": "assets/patterns/creative/pat-c04.md"
+    },
+    {
+      "id": "PAT-C05",
+      "title": "声音分镜",
+      "category": "creative",
+      "purpose": "按时间段写对白、音效与静默",
+      "file": "assets/patterns/creative/pat-c05.md"
+    },
+    {
+      "id": "PAT-C06",
+      "title": "镜头清单",
+      "category": "creative",
+      "purpose": "一次给出可执行的机位与运镜组合",
+      "file": "assets/patterns/creative/pat-c06.md"
+    },
+    {
+      "id": "PAT-C07",
+      "title": "反差组合",
+      "category": "creative",
+      "purpose": "把不相关的两件东西组合出新鲜钩子",
+      "file": "assets/patterns/creative/pat-c07.md"
+    },
+    {
+      "id": "PAT-C08",
+      "title": "钩子量产",
+      "category": "creative",
+      "purpose": "为同一内容批量产出开场钩子",
+      "file": "assets/patterns/creative/pat-c08.md"
+    },
+    {
+      "id": "PAT-E01",
+      "title": "契约抽取",
+      "category": "engineering",
+      "purpose": "把非结构化文本转成严格 JSON",
+      "file": "assets/patterns/engineering/pat-e01.md"
+    },
+    {
+      "id": "PAT-E02",
+      "title": "分类路由",
+      "category": "engineering",
+      "purpose": "按规则把输入分到唯一类别并给置信度",
+      "file": "assets/patterns/engineering/pat-e02.md"
+    },
+    {
+      "id": "PAT-E03",
+      "title": "代码审查",
+      "category": "engineering",
+      "purpose": "按严重度分级列出每一个问题",
+      "file": "assets/patterns/engineering/pat-e03.md"
+    },
+    {
+      "id": "PAT-E04",
+      "title": "测试设计",
+      "category": "engineering",
+      "purpose": "从功能描述推导边界与异常用例",
+      "file": "assets/patterns/engineering/pat-e04.md"
+    },
+    {
+      "id": "PAT-E05",
+      "title": "提示词体检",
+      "category": "engineering",
+      "purpose": "用十层与自检清单诊断一份提示词",
+      "file": "assets/patterns/engineering/pat-e05.md"
+    },
+    {
+      "id": "PAT-E06",
+      "title": "数据隔离审查",
+      "category": "engineering",
+      "purpose": "检查拼接输入是否存在注入与泄露风险",
+      "file": "assets/patterns/engineering/pat-e06.md"
+    },
+    {
+      "id": "PAT-W01",
+      "title": "结构提纲",
+      "category": "writing",
+      "purpose": "先定骨架再写正文，防止跑题",
+      "file": "assets/patterns/writing/pat-w01.md"
+    },
+    {
+      "id": "PAT-W02",
+      "title": "去 AI 味",
+      "category": "writing",
+      "purpose": "删除模板腔、排比堆砌与空泛形容词",
+      "file": "assets/patterns/writing/pat-w02.md"
+    },
+    {
+      "id": "PAT-W03",
+      "title": "标题量产",
+      "category": "writing",
+      "purpose": "同一内容产出多风格标题并说明适用位",
+      "file": "assets/patterns/writing/pat-w03.md"
+    },
+    {
+      "id": "PAT-W04",
+      "title": "改写降噪",
+      "category": "writing",
+      "purpose": "同义压缩但不丢信息",
+      "file": "assets/patterns/writing/pat-w04.md"
+    },
+    {
+      "id": "PAT-W05",
+      "title": "事实核查",
+      "category": "writing",
+      "purpose": "逐句标注可验证性并列出待查项",
+      "file": "assets/patterns/writing/pat-w05.md"
+    },
+    {
+      "id": "PAT-W06",
+      "title": "长短切换",
+      "category": "writing",
+      "purpose": "同一内容切换篇幅而不改口径",
+      "file": "assets/patterns/writing/pat-w06.md"
+    },
+    {
+      "id": "PAT-W07",
+      "title": "语气迁移",
+      "category": "writing",
+      "purpose": "保留信息、切换语域与称谓",
+      "file": "assets/patterns/writing/pat-w07.md"
+    },
+    {
+      "id": "PAT-W08",
+      "title": "摘要压缩",
+      "category": "writing",
+      "purpose": "分层摘要（一句话/三条/完整）",
+      "file": "assets/patterns/writing/pat-w08.md"
+    }
+  ],
+  "prompts": [
+    {
+      "id": "P-S01",
+      "title": "静奢老钱风（Quiet Luxury）",
+      "category": "aesthetic-presets",
+      "tags": [
+        "审美预设",
+        "静奢",
+        "老钱",
+        "高级"
+      ],
+      "models": "通用 / MJ / Flux",
+      "file": "assets/prompt-library/aesthetic-presets.md"
+    },
+    {
+      "id": "P-S02",
+      "title": "侘寂 Wabi-sabi",
+      "category": "aesthetic-presets",
+      "tags": [
+        "审美预设",
+        "侘寂",
+        "大地色",
+        "朴素"
+      ],
+      "models": "通用 / MJ / 即梦",
+      "file": "assets/prompt-library/aesthetic-presets.md"
+    },
+    {
+      "id": "P-S03",
+      "title": "北欧极简",
+      "category": "aesthetic-presets",
+      "tags": [
+        "审美预设",
+        "北欧",
+        "极简",
+        "留白"
+      ],
+      "models": "通用 / MJ / Flux",
+      "file": "assets/prompt-library/aesthetic-presets.md"
+    },
+    {
+      "id": "P-S04",
+      "title": "日式无印风",
+      "category": "aesthetic-presets",
+      "tags": [
+        "审美预设",
+        "无印",
+        "日常",
+        "木色"
+      ],
+      "models": "通用 / MJ / 即梦",
+      "file": "assets/prompt-library/aesthetic-presets.md"
+    },
+    {
+      "id": "P-S05",
+      "title": "法式慵懒",
+      "category": "aesthetic-presets",
+      "tags": [
+        "审美预设",
+        "法式",
+        "慵懒",
+        "柔光"
+      ],
+      "models": "通用 / MJ / 即梦",
+      "file": "assets/prompt-library/aesthetic-presets.md"
+    },
+    {
+      "id": "P-S06",
+      "title": "美式复古（50s–70s）",
+      "category": "aesthetic-presets",
+      "tags": [
+        "审美预设",
+        "美式复古",
+        "怀旧",
+        "撞色"
+      ],
+      "models": "通用 / MJ / GPT-image",
+      "file": "assets/prompt-library/aesthetic-presets.md"
+    },
+    {
+      "id": "P-S07",
+      "title": "奶油风",
+      "category": "aesthetic-presets",
+      "tags": [
+        "审美预设",
+        "奶油",
+        "温柔",
+        "家居"
+      ],
+      "models": "通用 / MJ / 即梦",
+      "file": "assets/prompt-library/aesthetic-presets.md"
+    },
+    {
+      "id": "P-S08",
+      "title": "东方禅意",
+      "category": "aesthetic-presets",
+      "tags": [
+        "审美预设",
+        "禅意",
+        "东方",
+        "留白"
+      ],
+      "models": "通用 / MJ / 即梦",
+      "file": "assets/prompt-library/aesthetic-presets.md"
+    },
+    {
+      "id": "P-S09",
+      "title": "暗黑高级（Dark Luxe）",
+      "category": "aesthetic-presets",
+      "tags": [
+        "审美预设",
+        "暗调",
+        "高级",
+        "强对比"
+      ],
+      "models": "通用 / MJ / Flux",
+      "file": "assets/prompt-library/aesthetic-presets.md"
+    },
+    {
+      "id": "P-S10",
+      "title": "青橙电影感",
+      "category": "aesthetic-presets",
+      "tags": [
+        "审美预设",
+        "青橙",
+        "电影感",
+        "调色"
+      ],
+      "models": "通用 / MJ / 即梦",
+      "file": "assets/prompt-library/aesthetic-presets.md"
+    },
+    {
+      "id": "P-S11",
+      "title": "复古胶片（Kodak/Fuji）",
+      "category": "aesthetic-presets",
+      "tags": [
+        "审美预设",
+        "胶片",
+        "复古",
+        "颗粒"
+      ],
+      "models": "通用 / MJ / 即梦",
+      "file": "assets/prompt-library/aesthetic-presets.md"
+    },
+    {
+      "id": "P-S12",
+      "title": "高级黑白",
+      "category": "aesthetic-presets",
+      "tags": [
+        "审美预设",
+        "黑白",
+        "极简",
+        "光影"
+      ],
+      "models": "通用 / MJ / 即梦",
+      "file": "assets/prompt-library/aesthetic-presets.md"
+    },
+    {
+      "id": "P-A01",
+      "title": "华语流行抒情女声",
+      "category": "audio-music",
+      "tags": [
+        "音乐",
+        "流行",
+        "女声",
+        "抒情"
+      ],
+      "models": "通用 / Suno / 天工",
+      "file": "assets/prompt-library/audio-music.md"
+    },
+    {
+      "id": "P-A02",
+      "title": "国风电子纯音乐",
+      "category": "audio-music",
+      "tags": [
+        "音乐",
+        "国风",
+        "电子",
+        "纯音乐"
+      ],
+      "models": "通用 / Suno",
+      "file": "assets/prompt-library/audio-music.md"
+    },
+    {
+      "id": "P-A03",
+      "title": "电影感悬疑配乐",
+      "category": "audio-music",
+      "tags": [
+        "音乐",
+        "电影配乐",
+        "悬疑",
+        "低频"
+      ],
+      "models": "通用 / Suno",
+      "file": "assets/prompt-library/audio-music.md"
+    },
+    {
+      "id": "P-A04",
+      "title": "轻快 Vlog BGM",
+      "category": "audio-music",
+      "tags": [
+        "音乐",
+        "轻快",
+        "Vlog",
+        "纯音乐"
+      ],
+      "models": "通用 / Suno",
+      "file": "assets/prompt-library/audio-music.md"
+    },
+    {
+      "id": "P-A05",
+      "title": "播客开场片头",
+      "category": "audio-music",
+      "tags": [
+        "音频",
+        "播客",
+        "片头",
+        "口播"
+      ],
+      "models": "通用 / 音频生成",
+      "file": "assets/prompt-library/audio-music.md"
+    },
+    {
+      "id": "P-A06",
+      "title": "有声书旁白（悬疑）",
+      "category": "audio-music",
+      "tags": [
+        "音频",
+        "有声书",
+        "旁白",
+        "悬疑"
+      ],
+      "models": "通用 / TTS / 音频生成",
+      "file": "assets/prompt-library/audio-music.md"
+    },
+    {
+      "id": "P-A07",
+      "title": "广告口播（30 秒）",
+      "category": "audio-music",
+      "tags": [
+        "音频",
+        "口播",
+        "广告",
+        "30 秒"
+      ],
+      "models": "通用 / 音频生成",
+      "file": "assets/prompt-library/audio-music.md"
+    },
+    {
+      "id": "P-A08",
+      "title": "拟音音效套装（SFX）",
+      "category": "audio-music",
+      "tags": [
+        "音效",
+        "SFX",
+        "拟音",
+        "环境声"
+      ],
+      "models": "通用 / 音效生成",
+      "file": "assets/prompt-library/audio-music.md"
+    },
+    {
+      "id": "P-D01",
+      "title": "极简 SaaS 落地页首屏",
+      "category": "design-taste",
+      "tags": [
+        "设计审美",
+        "SaaS",
+        "极简",
+        "落地页"
+      ],
+      "models": "通用 / 设计生成模型",
+      "file": "assets/prompt-library/design-taste.md"
+    },
+    {
+      "id": "P-D02",
+      "title": "暗黑高级数据看板",
+      "category": "design-taste",
+      "tags": [
+        "设计审美",
+        "看板",
+        "暗黑",
+        "数据"
+      ],
+      "models": "通用 / 设计生成模型",
+      "file": "assets/prompt-library/design-taste.md"
+    },
+    {
+      "id": "P-D03",
+      "title": "编辑风杂志专题页",
+      "category": "design-taste",
+      "tags": [
+        "设计审美",
+        "杂志",
+        "编辑排版",
+        "留白"
+      ],
+      "models": "通用 / 设计生成模型",
+      "file": "assets/prompt-library/design-taste.md"
+    },
+    {
+      "id": "P-D04",
+      "title": "静奢品牌官网首屏",
+      "category": "design-taste",
+      "tags": [
+        "设计审美",
+        "静奢",
+        "官网",
+        "首屏"
+      ],
+      "models": "通用 / 设计生成模型",
+      "file": "assets/prompt-library/design-taste.md"
+    },
+    {
+      "id": "P-D05",
+      "title": "新粗野活动海报",
+      "category": "design-taste",
+      "tags": [
+        "设计审美",
+        "新粗野",
+        "海报",
+        "撞色"
+      ],
+      "models": "通用 / 设计生成模型",
+      "file": "assets/prompt-library/design-taste.md"
+    },
+    {
+      "id": "P-D06",
+      "title": "便当盒网格作品集",
+      "category": "design-taste",
+      "tags": [
+        "设计审美",
+        "便当盒",
+        "网格",
+        "作品集"
+      ],
+      "models": "通用 / 设计生成模型",
+      "file": "assets/prompt-library/design-taste.md"
+    },
+    {
+      "id": "P-D07",
+      "title": "陶土色生活方式品牌页",
+      "category": "design-taste",
+      "tags": [
+        "设计审美",
+        "陶土色",
+        "生活方式",
+        "品牌页"
+      ],
+      "models": "通用 / 设计生成模型",
+      "file": "assets/prompt-library/design-taste.md"
+    },
+    {
+      "id": "P-D08",
+      "title": "等宽终端技术风落地页",
+      "category": "design-taste",
+      "tags": [
+        "设计审美",
+        "终端",
+        "等宽",
+        "技术风"
+      ],
+      "models": "通用 / 设计生成模型",
+      "file": "assets/prompt-library/design-taste.md"
+    },
+    {
+      "id": "P-D09",
+      "title": "手作纸感 Zine 海报",
+      "category": "design-taste",
+      "tags": [
+        "设计审美",
+        "Zine",
+        "纸张",
+        "拼贴"
+      ],
+      "models": "通用 / 设计生成模型",
+      "file": "assets/prompt-library/design-taste.md"
+    },
+    {
+      "id": "P-D10",
+      "title": "克制玻璃拟态音乐播放器",
+      "category": "design-taste",
+      "tags": [
+        "设计审美",
+        "玻璃拟态",
+        "音乐",
+        "界面"
+      ],
+      "models": "通用 / 设计生成模型",
+      "file": "assets/prompt-library/design-taste.md"
+    },
+    {
+      "id": "P-D11",
+      "title": "移动端电商商品页",
+      "category": "design-taste",
+      "tags": [
+        "设计审美",
+        "电商",
+        "商品页",
+        "移动端"
+      ],
+      "models": "通用 / 设计生成模型",
+      "file": "assets/prompt-library/design-taste.md"
+    },
+    {
+      "id": "P-D12",
+      "title": "发布会主题演讲幻灯片",
+      "category": "design-taste",
+      "tags": [
+        "设计审美",
+        "幻灯片",
+        "发布会",
+        "极简"
+      ],
+      "models": "通用 / 设计生成模型",
+      "file": "assets/prompt-library/design-taste.md"
+    },
+    {
+      "id": "P-I41",
+      "title": "局部重绘（去杂物）",
+      "category": "image-aigc",
+      "tags": [
+        "局部重绘",
+        "去杂物",
+        "蒙版"
+      ],
+      "models": "通用 / Mask 重绘",
+      "file": "assets/prompt-library/image-aigc.md"
+    },
+    {
+      "id": "P-I42",
+      "title": "扩图（3:4 → 9:16）",
+      "category": "image-aigc",
+      "tags": [
+        "扩图",
+        "无缝延展",
+        "改比例"
+      ],
+      "models": "通用 / Outpaint",
+      "file": "assets/prompt-library/image-aigc.md"
+    },
+    {
+      "id": "P-I43",
+      "title": "换背景（棚拍 → 场景）",
+      "category": "image-aigc",
+      "tags": [
+        "换背景",
+        "光位",
+        "产品保留"
+      ],
+      "models": "通用 / 商品图重绘",
+      "file": "assets/prompt-library/image-aigc.md"
+    },
+    {
+      "id": "P-I44",
+      "title": "产品换色（保留结构）",
+      "category": "image-aigc",
+      "tags": [
+        "换色",
+        "HEX",
+        "结构锁定"
+      ],
+      "models": "通用 / 图像编辑",
+      "file": "assets/prompt-library/image-aigc.md"
+    },
+    {
+      "id": "P-I45",
+      "title": "模特换装",
+      "category": "image-aigc",
+      "tags": [
+        "换装",
+        "版型锁定",
+        "电商"
+      ],
+      "models": "通用 / 换装工作流",
+      "file": "assets/prompt-library/image-aigc.md"
+    },
+    {
+      "id": "P-I46",
+      "title": "线稿上色",
+      "category": "image-aigc",
+      "tags": [
+        "上色",
+        "线稿",
+        "赛璐璐"
+      ],
+      "models": "通用 / ControlNet lineart",
+      "file": "assets/prompt-library/image-aigc.md"
+    },
+    {
+      "id": "P-I47",
+      "title": "动漫手稿赛璐璐上色",
+      "category": "image-aigc",
+      "tags": [
+        "上色",
+        "动漫",
+        "赛璐璐"
+      ],
+      "models": "通用 / lineart_anime",
+      "file": "assets/prompt-library/image-aigc.md"
+    },
+    {
+      "id": "P-I48",
+      "title": "老照片修复与自然上色",
+      "category": "image-aigc",
+      "tags": [
+        "修复",
+        "上色",
+        "老照片"
+      ],
+      "models": "通用 / 修复模型",
+      "file": "assets/prompt-library/image-aigc.md"
+    },
+    {
+      "id": "P-I49",
+      "title": "角色三视图（多图一致）",
+      "category": "image-aigc",
+      "tags": [
+        "三视图",
+        "多图一致",
+        "角色设定"
+      ],
+      "models": "通用 / 参考一致性",
+      "file": "assets/prompt-library/image-aigc.md"
+    },
+    {
+      "id": "P-I50",
+      "title": "表情包套图（9 宫格）",
+      "category": "image-aigc",
+      "tags": [
+        "表情包",
+        "九宫格",
+        "角色一致"
+      ],
+      "models": "通用 / 参考一致性",
+      "file": "assets/prompt-library/image-aigc.md"
+    },
+    {
+      "id": "P-I51",
+      "title": "产品系列 SKU 图",
+      "category": "image-aigc",
+      "tags": [
+        "包装",
+        "系列",
+        "SKU",
+        "棚拍"
+      ],
+      "models": "通用 / 商品图",
+      "file": "assets/prompt-library/image-aigc.md"
+    },
+    {
+      "id": "P-I52",
+      "title": "极简 Logo 方案",
+      "category": "image-aigc",
+      "tags": [
+        "Logo",
+        "极简",
+        "几何",
+        "矢量"
+      ],
+      "models": "通用 / GPT-image",
+      "file": "assets/prompt-library/image-aigc.md"
+    },
+    {
+      "id": "P-I53",
+      "title": "毛玻璃 UI 界面",
+      "category": "image-aigc",
+      "tags": [
+        "UI",
+        "玻璃拟态",
+        "界面"
+      ],
+      "models": "通用 / GPT-image",
+      "file": "assets/prompt-library/image-aigc.md"
+    },
+    {
+      "id": "P-I54",
+      "title": "海报版式留白（瑞士网格）",
+      "category": "image-aigc",
+      "tags": [
+        "版式",
+        "瑞士网格",
+        "留白",
+        "海报"
+      ],
+      "models": "通用 / GPT-image",
+      "file": "assets/prompt-library/image-aigc.md"
+    },
+    {
+      "id": "P-I55",
+      "title": "首尾帧衔接画面",
+      "category": "image-aigc",
+      "tags": [
+        "首尾帧",
+        "分镜",
+        "视频素材"
+      ],
+      "models": "通用 / 图生视频",
+      "file": "assets/prompt-library/image-aigc.md"
+    },
+    {
+      "id": "P-I56",
+      "title": "产品+场景合成（同光位）",
+      "category": "image-aigc",
+      "tags": [
+        "合成",
+        "同光位",
+        "产品场景"
+      ],
+      "models": "通用 / 图层合成",
+      "file": "assets/prompt-library/image-aigc.md"
+    },
+    {
+      "id": "P-I09",
+      "title": "干净商务证件照",
+      "category": "image-more",
+      "tags": [
+        "证件照",
+        "人像",
+        "棚拍",
+        "商务"
+      ],
+      "models": "通用 / GPT-image / Nano Banana",
+      "file": "assets/prompt-library/image-more.md"
+    },
+    {
+      "id": "P-I10",
+      "title": "风格化个人头像",
+      "category": "image-more",
+      "tags": [
+        "头像",
+        "插画",
+        "风格化",
+        "角色"
+      ],
+      "models": "通用 / MJ / Flux",
+      "file": "assets/prompt-library/image-more.md"
+    },
+    {
+      "id": "P-I11",
+      "title": "宠物肖像（布偶猫）",
+      "category": "image-more",
+      "tags": [
+        "宠物",
+        "猫",
+        "肖像",
+        "柔光"
+      ],
+      "models": "通用 / MJ / GPT-image",
+      "file": "assets/prompt-library/image-more.md"
+    },
+    {
+      "id": "P-I12",
+      "title": "美食俯拍（早餐摆盘）",
+      "category": "image-more",
+      "tags": [
+        "美食",
+        "俯拍",
+        "早餐",
+        "自然光"
+      ],
+      "models": "通用 / MJ / Nano Banana",
+      "file": "assets/prompt-library/image-more.md"
+    },
+    {
+      "id": "P-I13",
+      "title": "极简建筑立面",
+      "category": "image-more",
+      "tags": [
+        "建筑",
+        "极简",
+        "对称",
+        "光影"
+      ],
+      "models": "通用 / MJ / Flux",
+      "file": "assets/prompt-library/image-more.md"
+    },
+    {
+      "id": "P-I14",
+      "title": "山间晨雾风光",
+      "category": "image-more",
+      "tags": [
+        "风光",
+        "晨雾",
+        "山峦",
+        "冷调"
+      ],
+      "models": "通用 / MJ / SD",
+      "file": "assets/prompt-library/image-more.md"
+    },
+    {
+      "id": "P-I15",
+      "title": "日系赛璐璐角色设定",
+      "category": "image-more",
+      "tags": [
+        "二次元",
+        "角色",
+        "赛璐璐",
+        "设定图"
+      ],
+      "models": "通用 / MJ / SD",
+      "file": "assets/prompt-library/image-more.md"
+    },
+    {
+      "id": "P-I16",
+      "title": "8-bit 像素场景",
+      "category": "image-more",
+      "tags": [
+        "像素",
+        "复古",
+        "游戏",
+        "场景"
+      ],
+      "models": "通用 / MJ / SD",
+      "file": "assets/prompt-library/image-more.md"
+    },
+    {
+      "id": "P-I17",
+      "title": "手办潮玩实物摄影",
+      "category": "image-more",
+      "tags": [
+        "手办",
+        "潮玩",
+        "棚拍",
+        "材质"
+      ],
+      "models": "通用 / Flux / GPT-image",
+      "file": "assets/prompt-library/image-more.md"
+    },
+    {
+      "id": "P-I18",
+      "title": "绘本跨页插画",
+      "category": "image-more",
+      "tags": [
+        "绘本",
+        "水彩",
+        "童趣",
+        "叙事"
+      ],
+      "models": "通用 / MJ / Nano Banana",
+      "file": "assets/prompt-library/image-more.md"
+    },
+    {
+      "id": "P-I19",
+      "title": "字体海报（中文排版）",
+      "category": "image-more",
+      "tags": [
+        "排版",
+        "海报",
+        "中文",
+        "极简"
+      ],
+      "models": "通用 / GPT-image / Nano Banana",
+      "file": "assets/prompt-library/image-more.md"
+    },
+    {
+      "id": "P-I20",
+      "title": "产品系列组合图",
+      "category": "image-more",
+      "tags": [
+        "产品",
+        "系列",
+        "棚拍",
+        "组合"
+      ],
+      "models": "通用 / Flux / GPT-image",
+      "file": "assets/prompt-library/image-more.md"
+    },
+    {
+      "id": "P-I21",
+      "title": "室内空间改造前后（同一机位）",
+      "category": "image-more",
+      "tags": [
+        "室内",
+        "家居",
+        "空间",
+        "自然光"
+      ],
+      "models": "通用 / Nano Banana / GPT-image",
+      "file": "assets/prompt-library/image-more.md"
+    },
+    {
+      "id": "P-I22",
+      "title": "街拍胶片纪实",
+      "category": "image-more",
+      "tags": [
+        "街拍",
+        "胶片",
+        "纪实",
+        "黄金时刻"
+      ],
+      "models": "通用 / MJ / SD",
+      "file": "assets/prompt-library/image-more.md"
+    },
+    {
+      "id": "P-I23",
+      "title": "旧照片修复上色",
+      "category": "image-more",
+      "tags": [
+        "修复",
+        "上色",
+        "复古",
+        "人像"
+      ],
+      "models": "通用 / GPT-image / Nano Banana",
+      "file": "assets/prompt-library/image-more.md"
+    },
+    {
+      "id": "P-I24",
+      "title": "极简线性图标组",
+      "category": "image-more",
+      "tags": [
+        "图标",
+        "UI",
+        "极简",
+        "线性"
+      ],
+      "models": "通用 / GPT-image / Flux",
+      "file": "assets/prompt-library/image-more.md"
+    },
+    {
+      "id": "P-I25",
+      "title": "敦煌飞天壁画风",
+      "category": "image-styles",
+      "tags": [
+        "画风",
+        "敦煌",
+        "壁画",
+        "国风"
+      ],
+      "models": "通用 / MJ / 即梦",
+      "file": "assets/prompt-library/image-styles.md"
+    },
+    {
+      "id": "P-I26",
+      "title": "新中式水墨山水",
+      "category": "image-styles",
+      "tags": [
+        "画风",
+        "水墨",
+        "留白",
+        "新中式"
+      ],
+      "models": "通用 / MJ / 即梦",
+      "file": "assets/prompt-library/image-styles.md"
+    },
+    {
+      "id": "P-I27",
+      "title": "工笔花鸟团扇",
+      "category": "image-styles",
+      "tags": [
+        "画风",
+        "工笔",
+        "花鸟",
+        "团扇"
+      ],
+      "models": "通用 / MJ / GPT-image",
+      "file": "assets/prompt-library/image-styles.md"
+    },
+    {
+      "id": "P-I28",
+      "title": "浮世绘巨浪",
+      "category": "image-styles",
+      "tags": [
+        "画风",
+        "浮世绘",
+        "木刻版画",
+        "海浪"
+      ],
+      "models": "通用 / MJ / SD",
+      "file": "assets/prompt-library/image-styles.md"
+    },
+    {
+      "id": "P-I29",
+      "title": "美式漫画分格页",
+      "category": "image-styles",
+      "tags": [
+        "画风",
+        "美式漫画",
+        "网点",
+        "分格"
+      ],
+      "models": "通用 / MJ / GPT-image",
+      "file": "assets/prompt-library/image-styles.md"
+    },
+    {
+      "id": "P-I30",
+      "title": "治愈手绘动画电影风",
+      "category": "image-styles",
+      "tags": [
+        "画风",
+        "治愈",
+        "手绘动画",
+        "自然光"
+      ],
+      "models": "通用 / MJ / 即梦",
+      "file": "assets/prompt-library/image-styles.md"
+    },
+    {
+      "id": "P-I31",
+      "title": "厚涂数字绘画",
+      "category": "image-styles",
+      "tags": [
+        "画风",
+        "厚涂",
+        "概念艺术",
+        "笔触"
+      ],
+      "models": "通用 / MJ / SD",
+      "file": "assets/prompt-library/image-styles.md"
+    },
+    {
+      "id": "P-I32",
+      "title": "赛博朋克国风混搭",
+      "category": "image-styles",
+      "tags": [
+        "画风",
+        "赛博",
+        "国风",
+        "混搭"
+      ],
+      "models": "通用 / MJ / 即梦",
+      "file": "assets/prompt-library/image-styles.md"
+    },
+    {
+      "id": "P-I33",
+      "title": "蒸汽波复古拼贴",
+      "category": "image-styles",
+      "tags": [
+        "画风",
+        "蒸汽波",
+        "复古",
+        "拼贴"
+      ],
+      "models": "通用 / MJ / GPT-image",
+      "file": "assets/prompt-library/image-styles.md"
+    },
+    {
+      "id": "P-I34",
+      "title": "Y2K 液态铬",
+      "category": "image-styles",
+      "tags": [
+        "画风",
+        "Y2K",
+        "液态金属",
+        "千禧"
+      ],
+      "models": "通用 / MJ / GPT-image",
+      "file": "assets/prompt-library/image-styles.md"
+    },
+    {
+      "id": "P-I35",
+      "title": "孟菲斯几何海报",
+      "category": "image-styles",
+      "tags": [
+        "画风",
+        "孟菲斯",
+        "几何",
+        "撞色"
+      ],
+      "models": "通用 / MJ / GPT-image",
+      "file": "assets/prompt-library/image-styles.md"
+    },
+    {
+      "id": "P-I36",
+      "title": "包豪斯几何构成",
+      "category": "image-styles",
+      "tags": [
+        "画风",
+        "包豪斯",
+        "几何",
+        "原色"
+      ],
+      "models": "通用 / MJ / GPT-image",
+      "file": "assets/prompt-library/image-styles.md"
+    },
+    {
+      "id": "P-I37",
+      "title": "暗黑哥特童话",
+      "category": "image-styles",
+      "tags": [
+        "画风",
+        "暗黑",
+        "哥特",
+        "童话"
+      ],
+      "models": "通用 / MJ / SD",
+      "file": "assets/prompt-library/image-styles.md"
+    },
+    {
+      "id": "P-I38",
+      "title": "低多边形等距场景",
+      "category": "image-styles",
+      "tags": [
+        "画风",
+        "低多边形",
+        "等距",
+        "极简"
+      ],
+      "models": "通用 / MJ / SD",
+      "file": "assets/prompt-library/image-styles.md"
+    },
+    {
+      "id": "P-I39",
+      "title": "体素方块世界",
+      "category": "image-styles",
+      "tags": [
+        "画风",
+        "体素",
+        "3D 像素",
+        "游戏"
+      ],
+      "models": "通用 / MJ / SD",
+      "file": "assets/prompt-library/image-styles.md"
+    },
+    {
+      "id": "P-I40",
+      "title": "盲盒潮玩风角色",
+      "category": "image-styles",
+      "tags": [
+        "画风",
+        "盲盒",
+        "潮玩",
+        "PVC 材质"
+      ],
+      "models": "通用 / MJ / GPT-image",
+      "file": "assets/prompt-library/image-styles.md"
+    },
+    {
+      "id": "P-I01",
+      "title": "雨夜老街回眸（写实人像）",
+      "category": "image",
+      "tags": [
+        "人像",
+        "雨夜",
+        "霓虹",
+        "青橙",
+        "写实"
+      ],
+      "models": "通用 / MJ / Flux / GPT-image",
+      "file": "assets/prompt-library/image.md"
+    },
+    {
+      "id": "P-I02",
+      "title": "黄金时刻逆光写真",
+      "category": "image",
+      "tags": [
+        "人像",
+        "黄金时刻",
+        "逆光",
+        "胶片"
+      ],
+      "models": "通用 / MJ / SD",
+      "file": "assets/prompt-library/image.md"
+    },
+    {
+      "id": "P-I03",
+      "title": "莫兰迪静物（家居/产品）",
+      "category": "image",
+      "tags": [
+        "静物",
+        "莫兰迪",
+        "极简",
+        "产品"
+      ],
+      "models": "通用 / MJ / Flux",
+      "file": "assets/prompt-library/image.md"
+    },
+    {
+      "id": "P-I04",
+      "title": "新中式建筑与留白",
+      "category": "image",
+      "tags": [
+        "新中式",
+        "建筑",
+        "留白",
+        "水墨"
+      ],
+      "models": "通用 / MJ / SD",
+      "file": "assets/prompt-library/image.md"
+    },
+    {
+      "id": "P-I05",
+      "title": "赛博霓虹夜市（冲突色）",
+      "category": "image",
+      "tags": [
+        "赛博",
+        "霓虹",
+        "夜景",
+        "高对比"
+      ],
+      "models": "通用 / MJ / Flux",
+      "file": "assets/prompt-library/image.md"
+    },
+    {
+      "id": "P-I06",
+      "title": "杂志编辑风版式（海报/封面）",
+      "category": "image",
+      "tags": [
+        "排版",
+        "杂志",
+        "极简",
+        "海报"
+      ],
+      "models": "GPT-image / Nano Banana / 通用",
+      "file": "assets/prompt-library/image.md"
+    },
+    {
+      "id": "P-I07",
+      "title": "黏土定格动画风角色",
+      "category": "image",
+      "tags": [
+        "黏土",
+        "定格动画",
+        "角色",
+        "材质"
+      ],
+      "models": "通用 / MJ / SD",
+      "file": "assets/prompt-library/image.md"
+    },
+    {
+      "id": "P-I08",
+      "title": "产品商业棚拍（玻璃折射）",
+      "category": "image",
+      "tags": [
+        "产品",
+        "棚拍",
+        "玻璃",
+        "商业"
+      ],
+      "models": "通用 / Flux / GPT-image",
+      "file": "assets/prompt-library/image.md"
+    },
+    {
+      "id": "P-T09",
+      "title": "高信息密度工作周报",
+      "category": "text-more",
+      "tags": [
+        "周报",
+        "汇报",
+        "结构化"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text-more.md"
+    },
+    {
+      "id": "P-T10",
+      "title": "邮件改写（礼貌且明确）",
+      "category": "text-more",
+      "tags": [
+        "邮件",
+        "商务",
+        "语气"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text-more.md"
+    },
+    {
+      "id": "P-T11",
+      "title": "PPT 大纲与每页要点",
+      "category": "text-more",
+      "tags": [
+        "PPT",
+        "大纲",
+        "提案"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text-more.md"
+    },
+    {
+      "id": "P-T12",
+      "title": "简历经历量化重写",
+      "category": "text-more",
+      "tags": [
+        "简历",
+        "量化",
+        "改写"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text-more.md"
+    },
+    {
+      "id": "P-T13",
+      "title": "结构化面试题库",
+      "category": "text-more",
+      "tags": [
+        "面试",
+        "招聘",
+        "评分"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text-more.md"
+    },
+    {
+      "id": "P-T14",
+      "title": "小红书笔记（真实感）",
+      "category": "text-more",
+      "tags": [
+        "社媒",
+        "小红书",
+        "文案"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text-more.md"
+    },
+    {
+      "id": "P-T15",
+      "title": "短视频口播脚本",
+      "category": "text-more",
+      "tags": [
+        "脚本",
+        "口播",
+        "时间轴"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text-more.md"
+    },
+    {
+      "id": "P-T16",
+      "title": "客服回复（安抚 + 边界）",
+      "category": "text-more",
+      "tags": [
+        "客服",
+        "安抚",
+        "边界"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text-more.md"
+    },
+    {
+      "id": "P-T17",
+      "title": "合同条款风险标注",
+      "category": "text-more",
+      "tags": [
+        "合同",
+        "风险",
+        "审阅"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text-more.md"
+    },
+    {
+      "id": "P-T18",
+      "title": "SQL 生成与解释",
+      "category": "text-more",
+      "tags": [
+        "SQL",
+        "数据分析",
+        "只读"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text-more.md"
+    },
+    {
+      "id": "P-T19",
+      "title": "数据分析结论写作",
+      "category": "text-more",
+      "tags": [
+        "分析",
+        "报告",
+        "数据"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text-more.md"
+    },
+    {
+      "id": "P-T20",
+      "title": "中英术语一致翻译",
+      "category": "text-more",
+      "tags": [
+        "翻译",
+        "术语",
+        "本地化"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text-more.md"
+    },
+    {
+      "id": "P-T21",
+      "title": "教案与课堂练习设计",
+      "category": "text-more",
+      "tags": [
+        "教学",
+        "教案",
+        "练习"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text-more.md"
+    },
+    {
+      "id": "P-T22",
+      "title": "读书笔记与行动清单",
+      "category": "text-more",
+      "tags": [
+        "读书笔记",
+        "输出",
+        "行动"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text-more.md"
+    },
+    {
+      "id": "P-T23",
+      "title": "头脑风暴 3+1 提案",
+      "category": "text-more",
+      "tags": [
+        "创意",
+        "3+1",
+        "发散"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text-more.md"
+    },
+    {
+      "id": "P-T24",
+      "title": "信息不足时的澄清提问",
+      "category": "text-more",
+      "tags": [
+        "澄清",
+        "提问",
+        "默认值"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text-more.md"
+    },
+    {
+      "id": "P-T01",
+      "title": "七段式生产级系统提示词",
+      "category": "text",
+      "tags": [
+        "系统提示词",
+        "契约",
+        "七段式",
+        "生产级"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text.md"
+    },
+    {
+      "id": "P-T02",
+      "title": "严谨协作伙伴（反附和 + 条件化验证）",
+      "category": "text",
+      "tags": [
+        "系统提示词",
+        "反幻觉",
+        "验证",
+        "推理模型"
+      ],
+      "models": "通用 LLM（尤其推理模型）",
+      "file": "assets/prompt-library/text.md"
+    },
+    {
+      "id": "P-T03",
+      "title": "有据摘要与分析",
+      "category": "text",
+      "tags": [
+        "摘要",
+        "分析",
+        "接地",
+        "结构化"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text.md"
+    },
+    {
+      "id": "P-T04",
+      "title": "CO-STAR 营销文案",
+      "category": "text",
+      "tags": [
+        "CO-STAR",
+        "营销",
+        "文案"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text.md"
+    },
+    {
+      "id": "P-T05",
+      "title": "长篇小说场景（人物声音表 + 节拍表）",
+      "category": "text",
+      "tags": [
+        "长文",
+        "小说",
+        "人物声音",
+        "节拍表"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text.md"
+    },
+    {
+      "id": "P-T06",
+      "title": "结构化数据抽取（JSON 契约）",
+      "category": "text",
+      "tags": [
+        "JSON",
+        "抽取",
+        "输出契约",
+        "低自由度"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text.md"
+    },
+    {
+      "id": "P-T07",
+      "title": "代码审查（含低严重度问题）",
+      "category": "text",
+      "tags": [
+        "代码",
+        "审查",
+        "全覆盖"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text.md"
+    },
+    {
+      "id": "P-T08",
+      "title": "反向提问澄清（创意任务前置）",
+      "category": "text",
+      "tags": [
+        "澄清",
+        "创意",
+        "带默认值",
+        "对话"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text.md"
+    },
+    {
+      "id": "P-V25",
+      "title": "图生视频：单动作起幅",
+      "category": "video-aigc",
+      "tags": [
+        "图生视频",
+        "首帧",
+        "单动作"
+      ],
+      "models": "Kling / Runway / Wan",
+      "file": "assets/prompt-library/video-aigc.md"
+    },
+    {
+      "id": "P-V26",
+      "title": "首尾帧丝滑转场",
+      "category": "video-aigc",
+      "tags": [
+        "首尾帧",
+        "转场",
+        "衔接"
+      ],
+      "models": "Kling / Seedance / Wan",
+      "file": "assets/prompt-library/video-aigc.md"
+    },
+    {
+      "id": "P-V27",
+      "title": "运镜复刻（参考视频）",
+      "category": "video-aigc",
+      "tags": [
+        "运镜复刻",
+        "视频参考",
+        "镜头"
+      ],
+      "models": "通用 / 视频参考模型",
+      "file": "assets/prompt-library/video-aigc.md"
+    },
+    {
+      "id": "P-V28",
+      "title": "视频延长（接续尾帧）",
+      "category": "video-aigc",
+      "tags": [
+        "视频延长",
+        "接续",
+        "尾帧"
+      ],
+      "models": "通用 / 视频延长",
+      "file": "assets/prompt-library/video-aigc.md"
+    },
+    {
+      "id": "P-V29",
+      "title": "实拍转风格化（风格转绘）",
+      "category": "video-aigc",
+      "tags": [
+        "风格转绘",
+        "动画化",
+        "参考迁移"
+      ],
+      "models": "通用 / 风格转绘",
+      "file": "assets/prompt-library/video-aigc.md"
+    },
+    {
+      "id": "P-V30",
+      "title": "人物对口型（单人对白）",
+      "category": "video-aigc",
+      "tags": [
+        "对口型",
+        "对白",
+        "数字人"
+      ],
+      "models": "通用 / 对口型模型",
+      "file": "assets/prompt-library/video-aigc.md"
+    },
+    {
+      "id": "P-V31",
+      "title": "数字人播报（商品讲解）",
+      "category": "video-aigc",
+      "tags": [
+        "数字人",
+        "播报",
+        "电商",
+        "竖屏"
+      ],
+      "models": "通用 / 数字人视频",
+      "file": "assets/prompt-library/video-aigc.md"
+    },
+    {
+      "id": "P-V32",
+      "title": "产品图生视频（商业）",
+      "category": "video-aigc",
+      "tags": [
+        "产品",
+        "图生视频",
+        "环绕",
+        "商业"
+      ],
+      "models": "Kling / Runway / Wan",
+      "file": "assets/prompt-library/video-aigc.md"
+    },
+    {
+      "id": "P-V09",
+      "title": "街头美食热气特写",
+      "category": "video-more",
+      "tags": [
+        "美食",
+        "热气",
+        "微距",
+        "手持",
+        "暖调"
+      ],
+      "models": "通用 / Kling / Hailuo",
+      "file": "assets/prompt-library/video-more.md"
+    },
+    {
+      "id": "P-V10",
+      "title": "城市延时与车流光轨",
+      "category": "video-more",
+      "tags": [
+        "延时",
+        "城市",
+        "夜景",
+        "光轨"
+      ],
+      "models": "通用 / Runway / Wan",
+      "file": "assets/prompt-library/video-more.md"
+    },
+    {
+      "id": "P-V11",
+      "title": "宠物第一人称视角",
+      "category": "video-more",
+      "tags": [
+        "宠物",
+        "POV",
+        "治愈",
+        "手持"
+      ],
+      "models": "通用 / Kling / Veo",
+      "file": "assets/prompt-library/video-more.md"
+    },
+    {
+      "id": "P-V12",
+      "title": "旅行窗边风景",
+      "category": "video-more",
+      "tags": [
+        "旅行",
+        "车窗",
+        "逆光",
+        "胶片"
+      ],
+      "models": "通用 / Sora / Kling",
+      "file": "assets/prompt-library/video-more.md"
+    },
+    {
+      "id": "P-V13",
+      "title": "时尚穿搭转身",
+      "category": "video-more",
+      "tags": [
+        "时尚",
+        "穿搭",
+        "转身",
+        "竖屏"
+      ],
+      "models": "通用 / Kling / Seedance",
+      "file": "assets/prompt-library/video-more.md"
+    },
+    {
+      "id": "P-V14",
+      "title": "运动慢动作起跳",
+      "category": "video-more",
+      "tags": [
+        "运动",
+        "慢动作",
+        "物理",
+        "广告"
+      ],
+      "models": "通用 / Sora / Veo",
+      "file": "assets/prompt-library/video-more.md"
+    },
+    {
+      "id": "P-V15",
+      "title": "开箱手作过程",
+      "category": "video-more",
+      "tags": [
+        "开箱",
+        "ASMR",
+        "手部",
+        "微距"
+      ],
+      "models": "通用 / Kling / Wan",
+      "file": "assets/prompt-library/video-more.md"
+    },
+    {
+      "id": "P-V16",
+      "title": "节日氛围灯光",
+      "category": "video-more",
+      "tags": [
+        "节日",
+        "灯光",
+        "暖调",
+        "家居"
+      ],
+      "models": "通用 / Hailuo / Runway",
+      "file": "assets/prompt-library/video-more.md"
+    },
+    {
+      "id": "P-V17",
+      "title": "访谈双人中景",
+      "category": "video-more",
+      "tags": [
+        "访谈",
+        "双人",
+        "室内",
+        "中景"
+      ],
+      "models": "通用 / Veo / Seedance",
+      "file": "assets/prompt-library/video-more.md"
+    },
+    {
+      "id": "P-V18",
+      "title": "音乐 MV 节拍卡点",
+      "category": "video-more",
+      "tags": [
+        "音乐",
+        "卡点",
+        "高对比",
+        "转场"
+      ],
+      "models": "通用 / Seedance / Kling",
+      "file": "assets/prompt-library/video-more.md"
+    },
+    {
+      "id": "P-V19",
+      "title": "建筑光影巡游",
+      "category": "video-more",
+      "tags": [
+        "建筑",
+        "光影",
+        "环绕",
+        "极简"
+      ],
+      "models": "通用 / Runway / Wan",
+      "file": "assets/prompt-library/video-more.md"
+    },
+    {
+      "id": "P-V20",
+      "title": "科普动画机制演示",
+      "category": "video-more",
+      "tags": [
+        "科普",
+        "动画",
+        "示意",
+        "教育"
+      ],
+      "models": "通用 / Sora / Kling",
+      "file": "assets/prompt-library/video-more.md"
+    },
+    {
+      "id": "P-V21",
+      "title": "复古 VHS 家庭录像",
+      "category": "video-more",
+      "tags": [
+        "复古",
+        "VHS",
+        "家庭",
+        "胶片"
+      ],
+      "models": "通用 / Kling / Hailuo",
+      "file": "assets/prompt-library/video-more.md"
+    },
+    {
+      "id": "P-V22",
+      "title": "航拍海岸线日出",
+      "category": "video-more",
+      "tags": [
+        "航拍",
+        "海岸",
+        "日出",
+        "大远景"
+      ],
+      "models": "通用 / Sora / Veo",
+      "file": "assets/prompt-library/video-more.md"
+    },
+    {
+      "id": "P-V23",
+      "title": "手绘定格动画角色登场",
+      "category": "video-more",
+      "tags": [
+        "定格动画",
+        "手绘",
+        "角色",
+        "黏土"
+      ],
+      "models": "通用 / Sora / Kling",
+      "file": "assets/prompt-library/video-more.md"
+    },
+    {
+      "id": "P-V24",
+      "title": "数据大屏滚动展示",
+      "category": "video-more",
+      "tags": [
+        "科技",
+        "数据",
+        "界面",
+        "展示"
+      ],
+      "models": "通用 / Runway / Wan",
+      "file": "assets/prompt-library/video-more.md"
+    },
+    {
+      "id": "P-V01",
+      "title": "黄金时刻逆光人像转身",
+      "category": "video",
+      "tags": [
+        "人像",
+        "黄金时刻",
+        "逆光",
+        "胶片",
+        "竖屏"
+      ],
+      "models": "通用 / Veo / Sora / Kling",
+      "file": "assets/prompt-library/video.md"
+    },
+    {
+      "id": "P-V02",
+      "title": "雨夜霓虹街口回眸",
+      "category": "video",
+      "tags": [
+        "雨夜",
+        "霓虹",
+        "青橙",
+        "电影感",
+        "城市"
+      ],
+      "models": "通用 / Kling / Seedance",
+      "file": "assets/prompt-library/video.md"
+    },
+    {
+      "id": "P-V03",
+      "title": "30 秒高端护肤品广告（时间轴分段）",
+      "category": "video",
+      "tags": [
+        "广告",
+        "产品",
+        "微距",
+        "时间轴",
+        "竖屏"
+      ],
+      "models": "Seedance / 通用",
+      "file": "assets/prompt-library/video.md"
+    },
+    {
+      "id": "P-V04",
+      "title": "15 秒黑色犯罪讽刺动画（多镜 + 同机位对比）",
+      "category": "video",
+      "tags": [
+        "动画",
+        "黑色电影",
+        "同机位对比",
+        "讽刺"
+      ],
+      "models": "Sora / Veo / 通用",
+      "file": "assets/prompt-library/video.md"
+    },
+    {
+      "id": "P-V05",
+      "title": "15 秒竖屏 POV 骑行循环短片",
+      "category": "video",
+      "tags": [
+        "POV",
+        "骑行",
+        "循环终帧",
+        "空间揭示",
+        "竖屏"
+      ],
+      "models": "通用 / Kling / Wan",
+      "file": "assets/prompt-library/video.md"
+    },
+    {
+      "id": "P-V06",
+      "title": "8 秒咖啡馆产品特写（极简）",
+      "category": "video",
+      "tags": [
+        "产品",
+        "咖啡",
+        "微距",
+        "手持",
+        "极简"
+      ],
+      "models": "Hailuo / Runway / Pika",
+      "file": "assets/prompt-library/video.md"
+    },
+    {
+      "id": "P-V07",
+      "title": "10 秒双人对话（原生音频）",
+      "category": "video",
+      "tags": [
+        "对白",
+        "双人",
+        "原生音频",
+        "室内"
+      ],
+      "models": "Veo / Sora / Seedance",
+      "file": "assets/prompt-library/video.md"
+    },
+    {
+      "id": "P-V08",
+      "title": "20 秒产品环绕展示（图生视频）",
+      "category": "video",
+      "tags": [
+        "图生视频",
+        "首帧",
+        "环绕",
+        "产品"
+      ],
+      "models": "Kling / Runway / Wan",
+      "file": "assets/prompt-library/video.md"
+    }
+  ]
+}

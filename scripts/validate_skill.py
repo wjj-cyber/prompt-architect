@@ -155,6 +155,69 @@ def check_privacy(root: Path, errors: list[str], warnings: list[str]) -> int:
 
 
 AGENT_SPECIFIC = re.compile(r"WorkBuddy|Claude Code|Codex|Cursor|Gemini CLI|Copilot", re.I)
+SPEC_NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+
+
+def check_spec_conformance(root: Path, errors: list[str], warnings: list[str]) -> None:
+    """Check SKILL.md against the public Agent Skills specification (agentskills.io)."""
+    skill_md = root / "SKILL.md"
+    if not skill_md.is_file():
+        return
+    text = skill_md.read_text(encoding="utf-8")
+    m = re.match(r"^---\s*\n(.*?)\n---\s*\n", text, re.S)
+    if not m:
+        return
+    fm = m.group(1)
+    top = {}
+    for line in fm.splitlines():
+        if line and not line.startswith((" ", "\t")) and ":" in line:
+            k, v = line.split(":", 1)
+            top[k.strip()] = v.strip().strip('"\'')
+    name = top.get("name", "")
+    if len(name) > 64 or not SPEC_NAME_RE.match(name):
+        errors.append(f"spec: name 不合规（1–64 位小写字母/数字/连字符，且不可首尾为连字符）：{name!r}")
+    desc = top.get("description", "")
+    if not desc:
+        errors.append("spec: description 不能为空")
+    elif len(desc) > 1024:
+        errors.append(f"spec: description 超过 1024 字符（当前 {len(desc)}）")
+    comp = top.get("compatibility", "")
+    if comp and len(comp) > 500:
+        errors.append("spec: compatibility 超过 500 字符")
+    lic = top.get("license")
+    if lic is not None and not lic:
+        errors.append("spec: license 不能为空字符串")
+    if "metadata" in top:
+        if top["metadata"]:
+            errors.append("spec: metadata 应为缩进映射（key: value），而不是行内值")
+        else:
+            values = re.findall(r"(?m)^\s{2,}([A-Za-z0-9_.-]+):\s*(.*)$", fm)
+            if not values:
+                errors.append("spec: metadata 映射为空")
+            for k, v in values:
+                if not v.strip() or v.strip().startswith(("[", "{")):
+                    errors.append(f"spec: metadata.{k} 应为字符串值")
+    body_lines = len(text[m.end():].splitlines())
+    if body_lines > 500:
+        warnings.append(f"spec: SKILL.md 正文 {body_lines} 行，官方建议保持在 500 行以内")
+    for target in re.findall(r"\]\(([^)]+)\)", text):
+        clean = target.split("#", 1)[0]
+        if clean.startswith(("http", "mailto:", "#")) or not clean:
+            continue
+        if len([p for p in clean.replace("\\", "/").split("/") if p]) > 3:
+            warnings.append(f"spec: SKILL.md 引用了四层及以上路径（{clean}），建议压缩引用层级")
+
+
+def check_index_sync(root: Path, errors: list[str]) -> None:
+    index_path = root / "index.json"
+    if not index_path.is_file():
+        errors.append("strict: 缺少 index.json，请运行 python scripts/build_index.py")
+        return
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import build_index  # noqa: E402
+    expected = json.dumps(build_index.build(root), ensure_ascii=False, indent=2) + "\n"
+    if index_path.read_text(encoding="utf-8") != expected:
+        errors.append("strict: index.json 与当前内容不一致，请运行 python scripts/build_index.py")
 
 
 def check_strict(root: Path, errors: list[str], warnings: list[str]) -> None:
@@ -198,8 +261,10 @@ def main() -> int:
     links = check_links(root, errors)
     cases = check_evals(root, errors)
     check_privacy(root, errors, warnings)
+    check_spec_conformance(root, errors, warnings)
     if args.strict:
         check_strict(root, errors, warnings)
+        check_index_sync(root, errors)
     for f in ("README.md", "LICENSE"):
         if not (root / f).is_file():
             warnings.append(f"建议补充 {f}")

@@ -11,6 +11,11 @@ repos:
         entry: python scripts/eval_trigger.py
         language: system
         pass_filenames: false
+      - id: build-index-check
+        name: index.json in sync
+        entry: python scripts/build_index.py --check
+        language: system
+        pass_filenames: false
       - id: eval-quality
         name: Quality assertions
         entry: python scripts/eval_quality.py

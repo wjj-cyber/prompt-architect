@@ -1,5 +1,16 @@
 # 更新日志
 
+## v1.9.0 — 2026-12-29
+
+**对齐官方 Agent Skills 规范，补齐机器可读目录与学习路径**
+
+- `SKILL.md` frontmatter 补齐官方字段：`license`、`compatibility`、`metadata`（author / version / spec），继续保留 WorkBuddy 所需的 `agent_created`。
+- 新增 `scripts/build_index.py` 与根目录 `index.json`：由脚本生成的机器可读目录（144 条成品提示词、30 张模式卡、11 份词库、工作流、模板、案例、脚本），支持 `--check` 校验是否过期。
+- `scripts/validate_skill.py` 新增官方规范一致性检查（name 规则、description ≤1024、compatibility ≤500、metadata 映射、正文 ≤500 行、引用层级提示），`--strict` 额外校验 `index.json` 与当前内容同步。
+- 新增 `LEARNING-PATH.md`：7 天学习路径（每天配对应文档与练习）。
+- `REFERENCES.md` 角落增补官方仓库（Anthropic/OpenAI/Google/Meta/Microsoft/xAI）。
+- 清单版本同步 1.9.0。
+
 ## v1.8.0 — 2026-12-29
 
 **设计审美加强：设计品味手册、去套路清单、DESIGN.md 模板与 12 条设计审美成品**
