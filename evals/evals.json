@@ -139,6 +139,16 @@
         {"type": "contains_all", "values": ["人声", "配器", "[Verse 1]", "BPM 72"]},
         {"type": "no_pii", "value": true}
       ]
+    },
+    {
+      "id": "Q15",
+      "title": "审美预设：静奢老钱风",
+      "library_id": "P-S01",
+      "assertions": [
+        {"type": "contains_all", "values": ["低饱和", "轮廓光", "留白", "禁止"]},
+        {"type": "regex_forbid", "value": "高级感|氛围感"},
+        {"type": "script_errors_max", "value": 0}
+      ]
     }
   ]
 }

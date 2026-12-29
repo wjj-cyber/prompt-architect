@@ -87,7 +87,7 @@ class EvalQualityTests(unittest.TestCase):
         )
         payload = json.loads(proc.stdout)
         self.assertEqual(payload["summary"]["pass_rate"], 1.0)
-        self.assertEqual(payload["summary"]["total"], 14)
+        self.assertEqual(payload["summary"]["total"], 15)
 
 
 class ExtendedRuleTests(unittest.TestCase):
@@ -105,13 +105,16 @@ class PromptLibraryTests(unittest.TestCase):
     def test_library_entries_complete(self):
         import prompt_library
         entries = prompt_library.load_entries()
-        self.assertEqual(len(entries), 120)
+        self.assertEqual(len(entries), 132)
         self.assertTrue(all(e["prompt"] and e["title"] for e in entries))
-        self.assertEqual(len({e["id"] for e in entries}), 120)
+        self.assertEqual(len({e["id"] for e in entries}), 132)
         patterns = prompt_library.load_patterns()
         self.assertEqual(len(patterns), 30)
         self.assertTrue(all(p["template"] and p["title"] for p in patterns))
-        for rel in ("assets/lexicon/styles.md", "assets/lexicon/scenes.md", "assets/workflows/aigc-playbook.md"):
+        for rel in ("assets/lexicon/styles.md", "assets/lexicon/scenes.md", "assets/workflows/aigc-playbook.md",
+                    "assets/lexicon/aesthetics.md", "assets/lexicon/palettes.md", "assets/lexicon/compositions.md",
+                    "assets/lexicon/typography.md", "references/art-direction.md",
+                    "assets/templates/moodboard.md", "examples/04-art-direction.md"):
             self.assertTrue((ROOT / rel).is_file(), rel)
 
     def test_show_and_lexicon_query(self):

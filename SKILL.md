@@ -147,12 +147,15 @@ agent_created: true
 
 ## 七、渐进式资源导航
 
-**先查再写**：动笔前先按三件事定坐标——**交付场景**（`assets/lexicon/scenes.md`）、**画风**（`assets/lexicon/styles.md`）、**任务类型**（生成走十层；编辑/换色/扩图/修复等走 `assets/workflows/aigc-playbook.md` 的四段式）。再从 `assets/lexicon/` 词库与 `assets/prompt-library/` 120 条成品提示词里取最接近的一条改写，而不是每次从零起笔。词库按类别各取 1–2 个词串成完整句子，不堆 30 个词；一个画面只用一个主风格，混搭要写明主次；抽象氛围词必须翻成可拍摄的光、物、声现象。复制成品后按目标模型删改（见 `references/model-playbooks.md`），并跑 `scripts/check_prompt.py` 过门禁。
+**先查再写**：动笔前先按四件事定坐标——**审美方向**（先写 60 秒美学简报：情绪/参照/禁忌，见 `references/art-direction.md`）、**交付场景**（`assets/lexicon/scenes.md`）、**画风**（`assets/lexicon/styles.md`）、**任务类型**（生成走十层；编辑/换色/扩图/修复等走 `assets/workflows/aigc-playbook.md` 的四段式）。再从 `assets/lexicon/` 词库与 `assets/prompt-library/` 成品提示词里取最接近的一条改写，而不是每次从零起笔。配色从 `palettes.md` 选一套，构图按 `compositions.md` 写死，文字排版看 `typography.md`。词库按类别各取 1–2 个词串成完整句子，不堆 30 个词；一个画面只用一个主风格，混搭要写明主次；抽象氛围词必须翻成可拍摄的光、物、声现象。复制成品后按目标模型删改（见 `references/model-playbooks.md`），并跑 `scripts/check_prompt.py` 过门禁，最后按 `aesthetics.md` 的 10 维评分卡（≥16 分）做审美自检。
 
 按需加载，不必一次读完；遇到具体任务再取对应文件：
 
 | 何时需要 | 加载资源 |
 |---|---|
+| **审美方向**：定调、审美简报、10 维评分、去廉价感 | [references/art-direction.md](references/art-direction.md) + [assets/templates/moodboard.md](assets/templates/moodboard.md) |
+| **审美词表**：原则/构图/配色/字体排版 | [assets/lexicon/aesthetics.md](assets/lexicon/aesthetics.md)、[compositions.md](assets/lexicon/compositions.md)、[palettes.md](assets/lexicon/palettes.md)、[typography.md](assets/lexicon/typography.md) |
+| **审美风格预设**：静奢/侘寂/北欧/无印/法式/美式复古/奶油/禅意/暗黑/青橙/胶片/黑白 | [assets/prompt-library/aesthetic-presets.md](assets/prompt-library/aesthetic-presets.md)（`--tag 审美预设`） |
 | **找现成词**：画风/光影/镜头/色彩/材质/声音/叙事/空泛词替换 | [assets/lexicon/styles.md](assets/lexicon/styles.md)、[visual.md](assets/lexicon/visual.md)、[audio.md](assets/lexicon/audio.md)、[narrative.md](assets/lexicon/narrative.md)、[anti-pattern-words.md](assets/lexicon/anti-pattern-words.md) |
 | **按交付场景查**：电商/社媒/品牌/空间/影视/游戏/办公/音频 | [assets/lexicon/scenes.md](assets/lexicon/scenes.md) |
 | **AIGC 工作流**：局部重绘/扩图/换背景/换色/换装/修复/多图一致/分镜/音乐/数字人/图生视频 | [assets/workflows/aigc-playbook.md](assets/workflows/aigc-playbook.md) |
