@@ -1,6 +1,6 @@
 # 开源项目参考与致谢
 
-v1.2.0 在改进工程结构时参考了以下 GitHub 开源项目（星数为 2026-12-29 检索时的公开数据）。本项目未复制其文案或代码，只借鉴结构与工程实践。
+本项目在工程结构与审美体系上参考了以下 GitHub 开源项目（星数为 2026-12-29 检索时的公开数据）。未复制其文案或代码，只借鉴结构、分类与工程实践。
 
 | 项目 | Stars | 许可 | 借鉴点 |
 |---|---:|---|---|
@@ -13,6 +13,11 @@ v1.2.0 在改进工程结构时参考了以下 GitHub 开源项目（星数为 2
 | [agent-sh/agnix](https://github.com/agent-sh/agnix) | 534 | Apache-2.0 | SKILL.md 校验与自动修复的设计方向 |
 | [sno-ai/mda](https://github.com/sno-ai/mda) | 619 | Apache-2.0 | 单一来源多目标分发（SKILL.md / AGENTS.md）与 Schema 校验理念 |
 | [freestylefly/awesome-gpt-image-2](https://github.com/freestylefly/awesome-gpt-image-2) | 37k | MIT | 「Prompt as Code」案例库：完整提示词 + 生成记录 + 可复用模板 |
+| [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 148.5k | MIT | 把品牌视觉规则沉淀成 `DESIGN.md`：色彩角色、字体层级、间距、组件与动效规范 |
+| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | 134.9k | MIT | 设计品味清单：单一主导、三秒开场、去模板套路、从材质与光取色 |
+| [bergside/awesome-design-skills](https://github.com/bergside/awesome-design-skills) | 4.2k | MIT | 设计风格分类法（极简 / 编辑风 / 新粗野 / 玻璃拟态 / 陶土色等） |
+| [goabstract/Awesome-Design-Tools](https://github.com/goabstract/Awesome-Design-Tools) | 42.4k | MIT | 设计工具与资源脉络 |
+| [catppuccin/catppuccin](https://github.com/catppuccin/catppuccin) / [nordtheme/nord](https://github.com/nordtheme/nord) | 20.1k / 6.9k | MIT | 低饱和配色体系的命名与色阶组织方式 |
 
 ## 已落地到本项目
 
@@ -21,3 +26,4 @@ v1.2.0 在改进工程结构时参考了以下 GitHub 开源项目（星数为 2
 - `examples/` 端到端案例库（需求 → 成品提示词 → 门禁核对）
 - `SECURITY.md` / `CODE_OF_CONDUCT.md` / `CITATION.cff` / `.editorconfig` / `.pre-commit-config.yaml`
 - `eval_trigger.py --baseline` 评测回归对比、`validate_skill.py --strict` 清单与中立性检查
+- 审美体系：`assets/lexicon/aesthetics.md` / `palettes.md` / `compositions.md` / `typography.md` / `design-cliches.md`，`references/art-direction.md` / `design-taste.md`，`assets/templates/moodboard.md` / `design-md.md`

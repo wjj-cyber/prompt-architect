@@ -154,6 +154,9 @@ agent_created: true
 | 何时需要 | 加载资源 |
 |---|---|
 | **审美方向**：定调、审美简报、10 维评分、去廉价感 | [references/art-direction.md](references/art-direction.md) + [assets/templates/moodboard.md](assets/templates/moodboard.md) |
+| **设计品味**：海报/页面/UI 的三秒法则、去模板套路、设计评审 | [references/design-taste.md](references/design-taste.md) + [assets/lexicon/design-cliches.md](assets/lexicon/design-cliches.md) |
+| **品牌/系列设计系统**：沉淀成可复用的 DESIGN.md | [assets/templates/design-md.md](assets/templates/design-md.md) |
+| **设计审美成品**：12 条页面/海报/幻灯片提示词 | [assets/prompt-library/design-taste.md](assets/prompt-library/design-taste.md)（`--tag 设计审美`） |
 | **审美词表**：原则/构图/配色/字体排版 | [assets/lexicon/aesthetics.md](assets/lexicon/aesthetics.md)、[compositions.md](assets/lexicon/compositions.md)、[palettes.md](assets/lexicon/palettes.md)、[typography.md](assets/lexicon/typography.md) |
 | **审美风格预设**：静奢/侘寂/北欧/无印/法式/美式复古/奶油/禅意/暗黑/青橙/胶片/黑白 | [assets/prompt-library/aesthetic-presets.md](assets/prompt-library/aesthetic-presets.md)（`--tag 审美预设`） |
 | **找现成词**：画风/光影/镜头/色彩/材质/声音/叙事/空泛词替换 | [assets/lexicon/styles.md](assets/lexicon/styles.md)、[visual.md](assets/lexicon/visual.md)、[audio.md](assets/lexicon/audio.md)、[narrative.md](assets/lexicon/narrative.md)、[anti-pattern-words.md](assets/lexicon/anti-pattern-words.md) |

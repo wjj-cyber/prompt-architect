@@ -149,6 +149,16 @@
         {"type": "regex_forbid", "value": "高级感|氛围感"},
         {"type": "script_errors_max", "value": 0}
       ]
+    },
+    {
+      "id": "Q16",
+      "title": "设计审美：极简 SaaS 落地页首屏",
+      "library_id": "P-D01",
+      "assertions": [
+        {"type": "contains_all", "values": ["#F7F5F0", "不用卡片三连", "不用分割线", "留白"]},
+        {"type": "regex_forbid", "value": "紫蓝渐变按钮|氛围感|高级感"},
+        {"type": "script_errors_max", "value": 0}
+      ]
     }
   ]
 }
