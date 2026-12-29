@@ -2,7 +2,7 @@
 
 > 先立宪，再演戏。
 
-把创作需求写成**导演级、制作级**的提示词，并陪用户把灵感聊出来。这是一份 Agent 中立的 Skill 包，核心是「十层架构」与「先锁不变量、再写变化」的方法论，附带填空模板、端到端案例库与确定性质量门禁。
+把创作需求写成**导演级、制作级**的提示词，并陪用户把灵感聊出来。这是一份 Agent 中立的 Skill 包，核心是「十层架构」与「先锁不变量、再写变化」的方法论，内置**中英对照词库、24 条可直接复制的成品提示词、框架与实战经验手册**，以及填空模板与确定性质量门禁。
 
 ## 按问法找入口
 
@@ -51,7 +51,9 @@
 ├── SKILL.md                      # 主技能：十层架构、五步工作流、渐进式导航
 ├── AGENTS.md                     # Agent 中立精简入口
 ├── plugin.json / .claude-plugin/ # 可移植插件与 marketplace 清单
-├── references/                   # 12 份按需加载的方法论模块
+├── references/                   # 14 份按需加载的方法论模块（含框架与经验手册）
+├── assets/lexicon/               # 4 份中英对照词库（视觉/声音/叙事/替换表）
+├── assets/prompt-library/        # 24 条成品提示词（视频 8 / 图像 8 / 文本 8）
 ├── assets/templates/             # 五类提示词骨架 + 生成运行记录模板
 ├── examples/                     # 端到端案例（需求 → 成品提示词 → 门禁核对）
 ├── scripts/                      # 零依赖 Python 3 工具（含质量断言执行器）
@@ -82,7 +84,13 @@ python scripts/eval_trigger.py --model-cmd "your-cli -p"
 # 5. 运行质量断言集（含反例检出测试）
 python scripts/eval_quality.py
 
-# 6. 运行单元测试
+# 6. 检索词库与成品提示词库
+python scripts/prompt_library.py --list
+python scripts/prompt_library.py --tag 雨夜
+python scripts/prompt_library.py --show P-V05
+python scripts/prompt_library.py --lexicon visual --keyword 逆光
+
+# 7. 运行单元测试
 python -m unittest discover -s tests -v
 ```
 
@@ -90,6 +98,7 @@ python -m unittest discover -s tests -v
 
 ## 版本
 
+- **v1.4.0**（2026-12-29）：补齐中英对照词库、24 条可直接复制的成品提示词、框架谱系与实战经验手册，新增 `prompt_library.py` 检索命令行。
 - **v1.3.0**（2026-12-29）：补全模型适配、一致性锁定、参数复现、失败与停止条件、安全合规、上下文与输出契约、编排评估 7 大模块，新增质量断言集与运行记录模板。
 - **v1.2.0**（2026-12-29）：补齐多 Agent 清单与安装方式、`AGENTS.md`、端到端案例库、社区治理文件、`--strict` 校验与 `--baseline` 评测回归对比。
 - **v1.1.0**（2026-12-29）：可执行工具链（质量门禁、技能包校验、离线触发词评测）、5 类填空模板与测试。

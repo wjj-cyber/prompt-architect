@@ -23,7 +23,7 @@ def check(text: str) -> list[tuple[str, str, str]]:
 
     # A3: conflicting total duration statements
     durations = {int(x) for x in re.findall(r"(?<!\d)(\d{1,3})\s*秒", text)}
-    if len(durations) > 1 and not re.search(r"分段|每段|生成单元|分趟", text):
+    if len(durations) > 1 and not re.search(r"分段|每段|生成单元|分趟|按\s*\d+\s*段|切分|\[\d{2}[–-]\d{2}s\]", text):
         add("ERROR", "A3", f"出现多个时长口径 {sorted(durations)} 秒，且未声明分段；统一口径或写明分段")
 
     # B2: unverifiable numeric mysticism
@@ -44,8 +44,8 @@ def check(text: str) -> list[tuple[str, str, str]]:
         add("INFO", "B3", "列了色盘但未声明亮色许可区；补一句亮色只许出现在何处")
 
     # D2: seams for multi-segment prompts
-    segmented = bool(re.search(r"(?:第\s*\d+\s*段|\[?\d{2}[–-]\d{2}s\]?|【节拍】|按\s*\d+\s*段)", text))
-    if segmented and not re.search(r"尾帧|衔接|接缝句", text):
+    segmented = bool(re.search(r"(?:第\s*[2-9]\s*段|按\s*[2-9]\s*段|\[\d{2}[–-]\d{2}s\].*\[\d{2}[–-]\d{2}s\])", text, re.S))
+    if segmented and not re.search(r"尾帧|终帧|最后一帧|定格|衔接|接缝句", text):
         add("ERROR", "D2", "多段提示词缺少每段尾帧与衔接说明，段间极易硬跳/身份漂移")
 
     # D7: camera four elements

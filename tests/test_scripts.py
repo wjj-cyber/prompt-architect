@@ -101,6 +101,28 @@ class ExtendedRuleTests(unittest.TestCase):
         self.assertTrue({"G1", "G2"}.issubset(rules))
 
 
+class PromptLibraryTests(unittest.TestCase):
+    def test_library_entries_complete(self):
+        import prompt_library
+        entries = prompt_library.load_entries()
+        self.assertEqual(len(entries), 24)
+        self.assertTrue(all(e["prompt"] and e["title"] for e in entries))
+        self.assertEqual(len({e["id"] for e in entries}), 24)
+
+    def test_show_and_lexicon_query(self):
+        import subprocess
+        show = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "prompt_library.py"), "--show", "P-V05"],
+            capture_output=True, text=True, check=True,
+        )
+        self.assertIn("循环终帧", show.stdout)
+        lex = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "prompt_library.py"), "--lexicon", "visual", "--keyword", "逆光"],
+            capture_output=True, text=True, check=True,
+        )
+        self.assertIn("backlighting", lex.stdout)
+
+
 class BaselineDeltaTests(unittest.TestCase):
     def test_baseline_delta_cli(self):
         import subprocess

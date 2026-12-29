@@ -147,10 +147,16 @@ agent_created: true
 
 ## 七、渐进式资源导航
 
+**先查再写**：动笔前先检索 `assets/lexicon/` 词库与 `assets/prompt-library/` 成品提示词库，取最接近的一条改写，而不是每次从零起笔。词库按类别各取 1–2 个词串成完整句子，不堆 30 个词；抽象氛围词必须翻成可拍摄的光、物、声现象。复制成品后按目标模型删改（见 `references/model-playbooks.md`），并跑 `scripts/check_prompt.py` 过门禁。
+
 按需加载，不必一次读完；遇到具体任务再取对应文件：
 
 | 何时需要 | 加载资源 |
 |---|---|
+| **找现成词**：光影/镜头/色彩/材质/声音/叙事/空泛词替换 | [assets/lexicon/visual.md](assets/lexicon/visual.md)、[audio.md](assets/lexicon/audio.md)、[narrative.md](assets/lexicon/narrative.md)、[anti-pattern-words.md](assets/lexicon/anti-pattern-words.md) |
+| **找现成提示词**：24 条可直接复制的成品 | `python scripts/prompt_library.py --list` / `--tag 雨夜` / `--show P-V05` |
+| **套框架**：RTF / CO-STAR / CRISPE / 五要素 / 时间轴公式 | [references/frameworks.md](references/frameworks.md) |
+| **查经验与症状修法**：官方共识、推理模型、翻车速查 | [references/experience-playbook.md](references/experience-playbook.md) |
 | 判断用户处于哪档、怎么问、怎么给 3+1 提案 | [references/creative-partner.md](references/creative-partner.md) |
 | 逐句核查颗粒度、机位四要素、数字纪律 | [references/precision.md](references/precision.md) |
 | 写视频/动画提示词、需要案例复盘与可复用模板 | [references/video-anatomy.md](references/video-anatomy.md) |
