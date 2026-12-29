@@ -154,7 +154,8 @@ agent_created: true
 | 何时需要 | 加载资源 |
 |---|---|
 | **找现成词**：光影/镜头/色彩/材质/声音/叙事/空泛词替换 | [assets/lexicon/visual.md](assets/lexicon/visual.md)、[audio.md](assets/lexicon/audio.md)、[narrative.md](assets/lexicon/narrative.md)、[anti-pattern-words.md](assets/lexicon/anti-pattern-words.md) |
-| **找现成提示词**：24 条可直接复制的成品 | `python scripts/prompt_library.py --list` / `--tag 雨夜` / `--show P-V05` |
+| **找现成提示词**：72 条可直接复制的成品 | `python scripts/prompt_library.py --list` / `--tag 雨夜` / `--show P-V05` |
+| **找模式卡片**：30 个分析/写作/创作/工程模式 | `python scripts/prompt_library.py --patterns` / `--pattern PAT-A01` |
 | **套框架**：RTF / CO-STAR / CRISPE / 五要素 / 时间轴公式 | [references/frameworks.md](references/frameworks.md) |
 | **查经验与症状修法**：官方共识、推理模型、翻车速查 | [references/experience-playbook.md](references/experience-playbook.md) |
 | 判断用户处于哪档、怎么问、怎么给 3+1 提案 | [references/creative-partner.md](references/creative-partner.md) |
@@ -173,7 +174,7 @@ agent_created: true
 | 对成稿做确定性质量门禁 | [scripts/check_prompt.py](scripts/check_prompt.py) |
 | 验证技能包结构、链接与隐私安全 | [scripts/validate_skill.py](scripts/validate_skill.py) |
 | 回归测试 description 触发表现 | [scripts/eval_trigger.py](scripts/eval_trigger.py) + [evals/trigger-eval.json](evals/trigger-eval.json)（22 条：12 正例 + 10 干扰项） |
-| 跑质量断言集 | [scripts/eval_quality.py](scripts/eval_quality.py) + [evals/evals.json](evals/evals.json) |
+| 跑质量断言集（16 种断言） | [scripts/eval_quality.py](scripts/eval_quality.py) + [evals/evals.json](evals/evals.json) |
 
 **何时不用本技能**：用户只问模型价格、订阅对比、安装报错、平台操作，或只要求翻译现成 prompt、写与提示词无关的文章时，不套十层架构（详见 `references/orchestration.md`）。
 

@@ -39,6 +39,87 @@
         {"type": "script_errors_min", "value": 2},
         {"type": "rules_include", "values": ["A3", "D2"]}
       ]
+    },
+    {
+      "id": "Q5",
+      "title": "成品库：30 秒广告分段",
+      "library_id": "P-V03",
+      "assertions": [
+        {"type": "section_order", "values": ["【定义】", "【锚点】", "【节拍】", "【护航】"]},
+        {"type": "no_pii", "value": true},
+        {"type": "script_errors_max", "value": 0}
+      ]
+    },
+    {
+      "id": "Q6",
+      "title": "成品库：杂志版式海报",
+      "library_id": "P-I06",
+      "assertions": [
+        {"type": "regex_match", "value": "--ar 3:4"},
+        {"type": "contains_all", "values": ["无错字", "无额外文字"]},
+        {"type": "script_errors_max", "value": 0}
+      ]
+    },
+    {
+      "id": "Q7",
+      "title": "成品库：JSON 抽取契约",
+      "library_id": "P-T06",
+      "assertions": [
+        {"type": "contains_all", "values": ["null", "禁止推测", "<untrusted_data>"]},
+        {"type": "tag_balance", "value": true},
+        {"type": "no_fence", "value": false},
+        {"type": "script_errors_max", "value": 0}
+      ]
+    },
+    {
+      "id": "Q8",
+      "title": "成品库：七段式系统提示词",
+      "library_id": "P-T01",
+      "assertions": [
+        {"type": "section_order", "values": ["## 1. 角色", "## 3. 规则红线", "## 7. 安全与边界"]},
+        {"type": "tag_balance", "value": true},
+        {"type": "no_pii", "value": true}
+      ]
+    },
+    {
+      "id": "Q9",
+      "title": "模式卡：观点提取与证据分层",
+      "file": "assets/patterns/analysis/pat-a01.md",
+      "assertions": [
+        {"type": "contains_all", "values": ["用途", "触发", "可复制模板", "<untrusted_data>"]},
+        {"type": "tag_balance", "value": true},
+        {"type": "no_pii", "value": true}
+      ]
+    },
+    {
+      "id": "Q10",
+      "title": "成品库：数据大屏时间轴",
+      "library_id": "P-V24",
+      "assertions": [
+        {"type": "regex_match", "value": "0[–-]3s"},
+        {"type": "contains_all", "values": ["最后一帧", "无对白"]},
+        {"type": "script_errors_max", "value": 0}
+      ]
+    },
+    {
+      "id": "Q11",
+      "title": "成品库：只读 SQL 生成",
+      "library_id": "P-T18",
+      "assertions": [
+        {"type": "regex_forbid", "value": "(?i)\\b(UPDATE|DELETE|DROP)\\s+(FROM|TABLE|SET)\\b"},
+        {"type": "contains_all", "values": ["只读 SELECT", "不臆造"]},
+        {"type": "script_errors_max", "value": 0}
+      ]
+    },
+    {
+      "id": "Q12",
+      "title": "成品库：极简图标组",
+      "library_id": "P-I24",
+      "assertions": [
+        {"type": "min_chars", "value": 120},
+        {"type": "max_lines", "value": 12},
+        {"type": "contains_all", "values": ["2px", "无阴影"]}
+      ]
     }
   ]
 }

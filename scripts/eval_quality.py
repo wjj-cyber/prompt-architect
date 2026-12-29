@@ -5,7 +5,13 @@ Assertion types:
   contains_all / contains_none : list[str]
   script_errors_max / script_errors_min : int (ERROR-level findings from check_prompt)
   rules_include : list[str] (rule IDs found by check_prompt)
-  max_chars : int (non-whitespace characters)
+  max_chars / min_chars : int (non-whitespace characters)
+  regex_match / regex_forbid : str
+  section_order : list[str] (ordered substrings)
+  no_pii : bool (email / CN phone / token / private key)
+  tag_balance : bool (balanced <tag>...</tag> pairs)
+  no_fence : bool (no Markdown code fence in output)
+  max_lines : int
 
 Usage:
     python scripts/eval_quality.py
@@ -22,6 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_prompt  # noqa: E402
+import prompt_library  # noqa: E402
 
 
 def run_assertions(text: str, assertions: list[dict]) -> tuple[list[dict], list[tuple[str, str, str]]]:
@@ -47,6 +54,39 @@ def run_assertions(text: str, assertions: list[dict]) -> tuple[list[dict], list[
         elif t == "max_chars":
             n = len(re.sub(r"\s+", "", text))
             ok, detail = n <= a["value"], f"{n} 字 (上限 {a['value']})"
+        elif t == "min_chars":
+            n = len(re.sub(r"\s+", "", text))
+            ok, detail = n >= a["value"], f"{n} 字 (下限 {a['value']})"
+        elif t == "regex_match":
+            ok = bool(re.search(a["value"], text))
+            detail = "命中" if ok else f"未命中正则 {a['value']}"
+        elif t == "regex_forbid":
+            ok = not bool(re.search(a["value"], text))
+            detail = "无违禁模式" if ok else f"命中违禁正则 {a['value']}"
+        elif t == "section_order":
+            pos = [text.find(s) for s in a["values"]]
+            ok = all(p >= 0 for p in pos) and pos == sorted(pos)
+            detail = "顺序正确" if ok else f"顺序异常 {pos}"
+        elif t == "no_pii":
+            patterns = [
+                r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}",
+                r"(?<!\d)1[3-9]\d{9}(?!\d)",
+                r"gh[pousr]_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9_-]{20,}",
+                r"-----BEGIN [A-Z ]*PRIVATE KEY-----",
+            ]
+            hit = [p for p in patterns if re.search(p, text)]
+            ok, detail = not hit, "无敏感信息" if not hit else f"命中 {len(hit)} 类敏感模式"
+        elif t == "tag_balance":
+            opens = re.findall(r"<([a-zA-Z_][\w-]*)\s*>", text)
+            closes = re.findall(r"</([a-zA-Z_][\w-]*)\s*>", text)
+            ok = opens == closes
+            detail = "标签成对" if ok else f"开闭标签不匹配 {opens} vs {closes}"
+        elif t == "no_fence":
+            ok = "```" not in text
+            detail = "无代码块围栏" if ok else "含代码块围栏"
+        elif t == "max_lines":
+            n = len(text.splitlines())
+            ok, detail = n <= a["value"], f"{n} 行 (上限 {a['value']})"
         else:
             ok, detail = False, f"未知断言类型: {t}"
         results.append({"type": t, "pass": ok, "detail": detail})
@@ -61,7 +101,10 @@ def main() -> int:
     data = json.loads((args.root / "evals" / "evals.json").read_text(encoding="utf-8"))
     report = []
     for case in data["cases"]:
-        if "file" in case:
+        if "library_id" in case:
+            entry = prompt_library.load_by_id(case["library_id"])
+            text = entry["prompt"] if entry else ""
+        elif "file" in case:
             path = args.root / case["file"]
             text = path.read_text(encoding="utf-8") if path.is_file() else ""
         else:

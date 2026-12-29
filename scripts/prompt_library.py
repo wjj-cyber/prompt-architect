@@ -8,6 +8,8 @@ Usage:
     python scripts/prompt_library.py --show P-V05
     python scripts/prompt_library.py --random
     python scripts/prompt_library.py --lexicon visual --keyword 逆光
+    python scripts/prompt_library.py --patterns
+    python scripts/prompt_library.py --pattern PAT-A01
     python scripts/prompt_library.py --list --json
 """
 
@@ -51,6 +53,10 @@ def load_entries() -> list[dict]:
     return entries
 
 
+def load_by_id(pid: str) -> dict | None:
+    return next((e for e in load_entries() if e["id"].lower() == pid.lower()), None)
+
+
 def show(entry: dict) -> None:
     print(f"# {entry['id']} · {entry['title']}")
     print(f"适用：{entry['适用']} | 标签：{', '.join(entry['标签'])} | 模型：{entry['模型']}")
@@ -85,10 +91,31 @@ def lexicon_query(name: str, keyword: str | None) -> None:
         print(path.read_text(encoding="utf-8"))
 
 
+def load_patterns() -> list[dict]:
+    out = []
+    for path in sorted((ROOT / "assets" / "patterns").rglob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        fm = re.match(r"^---\s*\n(.*?)\n---\s*\n", text, re.S)
+        if not fm:
+            continue
+        meta = dict(re.findall(r"(?m)^(id|category|name):\s*(.+?)\s*$", fm.group(1)))
+        purpose = re.search(r"\*\*用途\*\*：(.+)", text)
+        template = FENCE_RE.search(text)
+        out.append({
+            "id": meta.get("id", ""), "category": meta.get("category", ""),
+            "title": meta.get("name", ""), "用途": purpose.group(1) if purpose else "",
+            "template": template.group(1).strip() if template else "",
+            "file": str(path.relative_to(ROOT)).replace("\\", "/"),
+        })
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--list", action="store_true", help="List all prompts (default)")
-    ap.add_argument("--category", choices=["video", "image", "text"])
+    ap.add_argument("--patterns", action="store_true", help="List pattern cards")
+    ap.add_argument("--pattern", metavar="ID", help="Show one pattern card by ID")
+    ap.add_argument("--category")
     ap.add_argument("--tag", help="Filter by tag")
     ap.add_argument("--query", help="Search title, tags and prompt text")
     ap.add_argument("--show", metavar="ID", help="Show one prompt by ID")
@@ -100,6 +127,28 @@ def main() -> int:
 
     if args.lexicon:
         lexicon_query(args.lexicon, args.keyword)
+        return 0
+
+    patterns = load_patterns()
+    if args.patterns:
+        if args.json:
+            print(json.dumps([{k: v for k, v in p.items() if k != "template"} for p in patterns], ensure_ascii=False, indent=2))
+        else:
+            print(f"模式卡片共 {len(patterns)} 张")
+            for p in patterns:
+                print(f"  {p['id']:<10} {p['title']:<24} [{p['category']}] {p['用途']}")
+            print("用 --pattern <ID> 查看全文与可复制模板。")
+        return 0
+    if args.pattern:
+        chosen = next((p for p in patterns if p["id"].lower() == args.pattern.lower()), None)
+        if chosen is None:
+            print(f"未找到模式卡 {args.pattern}", file=sys.stderr)
+            return 2
+        if args.json:
+            print(json.dumps(chosen, ensure_ascii=False, indent=2))
+        else:
+            text = (ROOT / chosen["file"]).read_text(encoding="utf-8")
+            print(text)
         return 0
 
     entries = load_entries()

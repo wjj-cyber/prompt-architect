@@ -87,7 +87,7 @@ class EvalQualityTests(unittest.TestCase):
         )
         payload = json.loads(proc.stdout)
         self.assertEqual(payload["summary"]["pass_rate"], 1.0)
-        self.assertGreaterEqual(payload["summary"]["total"], 4)
+        self.assertEqual(payload["summary"]["total"], 12)
 
 
 class ExtendedRuleTests(unittest.TestCase):
@@ -105,9 +105,12 @@ class PromptLibraryTests(unittest.TestCase):
     def test_library_entries_complete(self):
         import prompt_library
         entries = prompt_library.load_entries()
-        self.assertEqual(len(entries), 24)
+        self.assertEqual(len(entries), 72)
         self.assertTrue(all(e["prompt"] and e["title"] for e in entries))
-        self.assertEqual(len({e["id"] for e in entries}), 24)
+        self.assertEqual(len({e["id"] for e in entries}), 72)
+        patterns = prompt_library.load_patterns()
+        self.assertEqual(len(patterns), 30)
+        self.assertTrue(all(p["template"] and p["title"] for p in patterns))
 
     def test_show_and_lexicon_query(self):
         import subprocess
