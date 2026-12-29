@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this skill package in research or projects, please cite it."
+title: "提示词架构师 · Prompt Architect"
+version: 1.2.0
+date-released: 2026-12-29
+license: MIT
+authors:
+  - family-names: wjj-cyber
+    name: wjj-cyber
+repository-code: "https://github.com/wjj-cyber/prompt-architect"
+url: "https://github.com/wjj-cyber/prompt-architect"
+keywords:
+  - prompt engineering
+  - agent skills
+  - SKILL.md
+  - video generation

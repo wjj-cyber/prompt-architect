@@ -1,5 +1,15 @@
 # 更新日志
 
+## v1.2.0 — 2026-12-29
+
+**参考 GitHub 高星开源项目，补齐跨 Agent 分发、案例库与治理能力**（参考清单见 `REFERENCES.md`）
+
+- 新增可移植清单 `plugin.json`、`.claude-plugin/plugin.json`、`.claude-plugin/marketplace.json` 与 `AGENTS.md`，README 补齐 Claude Code / Codex / 通用 `npx skills add` 安装命令及「按问法找入口」映射表。
+- 新增 `examples/` 三个端到端案例（视频 POV 骑行 / 电影海报 / 电商客服系统提示词），呈现「需求 → 成品提示词 → 门禁核对」。
+- 新增 `SECURITY.md`、`CODE_OF_CONDUCT.md`、`CITATION.cff`、`.editorconfig`、`.pre-commit-config.yaml`、`REFERENCES.md`。
+- `validate_skill.py` 新增 `--strict`：校验多处清单版本号一致性与方法论正文的 Agent 中立性。
+- `eval_trigger.py` 新增 `--baseline`：与历史 `--json` 报告对比准确率/精确率/召回率/F1 变化。
+
 ## v1.1.0 — 2026-12-29
 
 **功能性升级：从纯文档技能包升级为「方法论 + 可执行工具链」**

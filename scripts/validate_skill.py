@@ -154,10 +154,42 @@ def check_privacy(root: Path, errors: list[str], warnings: list[str]) -> int:
     return hits
 
 
+AGENT_SPECIFIC = re.compile(r"WorkBuddy|Claude Code|Codex|Cursor|Gemini CLI|Copilot", re.I)
+
+
+def check_strict(root: Path, errors: list[str], warnings: list[str]) -> None:
+    """Check manifest version consistency and agent-neutral methodology files."""
+    versions: dict[str, str] = {}
+    for rel in ("plugin.json", ".claude-plugin/plugin.json", "CITATION.cff"):
+        path = root / rel
+        if not path.is_file():
+            warnings.append(f"strict: 建议补充 {rel}")
+            continue
+        text = path.read_text(encoding="utf-8")
+        if rel.endswith(".json"):
+            value = json.loads(text).get("version")
+        else:
+            m = re.search(r"(?m)^version:\s*(.+?)\s*$", text)
+            value = m.group(1) if m else None
+        if value:
+            versions[rel] = str(value).strip().strip('"\'')
+    if len(set(versions.values())) > 1:
+        errors.append(f"strict: 清单版本不一致 {versions}")
+    methodology = [root / "SKILL.md"]
+    for sub in ("references", "assets/templates"):
+        methodology.extend(sorted((root / sub).glob("*.md")) if (root / sub).is_dir() else [])
+    for path in methodology:
+        if not path.is_file():
+            continue
+        for match in AGENT_SPECIFIC.finditer(path.read_text(encoding="utf-8", errors="replace")):
+            errors.append(f"strict: 方法论文件含特定 Agent 名称：{path.relative_to(root)} ({match.group(0)})")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("root", nargs="?", type=Path, default=Path(__file__).resolve().parent.parent)
     ap.add_argument("--expect-name", help="Expected skill name; defaults to the root directory name")
+    ap.add_argument("--strict", action="store_true", help="Also check manifest versions and agent-neutral wording")
     args = ap.parse_args()
     root = args.root.resolve()
     errors: list[str] = []
@@ -166,6 +198,8 @@ def main() -> int:
     links = check_links(root, errors)
     cases = check_evals(root, errors)
     check_privacy(root, errors, warnings)
+    if args.strict:
+        check_strict(root, errors, warnings)
     for f in ("README.md", "LICENSE"):
         if not (root / f).is_file():
             warnings.append(f"建议补充 {f}")

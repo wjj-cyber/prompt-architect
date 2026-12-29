@@ -151,12 +151,20 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     ap.add_argument("--model-cmd", help="External CLI that reads a prompt from stdin and prints YES/NO")
+    ap.add_argument("--baseline", type=Path, help="Previous --json report to compare accuracy/F1 against")
     ap.add_argument("--json", action="store_true", help="Print machine-readable JSON")
     args = ap.parse_args()
     description = load_description(args.root)
     cases = json.loads((args.root / "evals" / "trigger-eval.json").read_text(encoding="utf-8"))["evals"]
     report = evaluate_model(cases, args.model_cmd) if args.model_cmd else evaluate_lexical(cases, description)
     report["case_count"] = len(cases)
+    if args.baseline:
+        base = json.loads(args.baseline.read_text(encoding="utf-8"))["metrics"]
+        report["delta"] = {
+            key: round(report["metrics"][key] - base[key], 4)
+            for key in ("accuracy", "precision", "recall", "f1")
+            if key in base and key in report["metrics"]
+        }
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
     else:
@@ -166,6 +174,9 @@ def main() -> int:
             print(f"最佳阈值: {m['threshold']:.2f}")
         print(f"准确率: {m['accuracy']:.1%} | 精确率: {m['precision']:.1%} | 召回率: {m['recall']:.1%} | F1: {m['f1']:.1%}")
         print(f"TP={m['tp']} FP={m['fp']} FN={m['fn']} TN={m['tn']} | 误判 {len(report['misclassified'])} 条")
+        if "delta" in report:
+            d = report["delta"]
+            print("与基线差值: " + " | ".join(f"{k}={v:+.1%}" for k, v in d.items()))
         for item in report["misclassified"][:10]:
             kw = ", ".join(item.get("suggested_keywords", []))
             print(f"  #{item['id']} 期望={item['expected']} -> 实际差异 | {item['query'][:48]}" + (f" | 建议补词: {kw}" if kw else ""))

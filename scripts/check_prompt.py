@@ -49,7 +49,7 @@ def check(text: str) -> list[tuple[str, str, str]]:
         add("ERROR", "D2", "多段提示词缺少每段尾帧与衔接说明，段间极易硬跳/身份漂移")
 
     # D7: camera four elements
-    if re.search(r"低角度|仰拍|跟拍|俯拍|推镜", text) and not re.search(r"\d{2}\s*mm|焦段|位置|离地", text, re.I):
+    if re.search(r"仰拍|跟拍|俯拍|推镜|拉镜|摇镜|运镜|机位", text) and not re.search(r"\d{2}\s*mm|焦段|位置|离地", text, re.I):
         add("WARN", "D7", "有运镜词但缺机位四要素（位置+高度+焦段+构图）")
 
     # D9: silence design

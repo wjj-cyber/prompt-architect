@@ -59,10 +59,42 @@ class ValidateSkillTests(unittest.TestCase):
         links = validate_skill.check_links(ROOT, errors)
         cases = validate_skill.check_evals(ROOT, errors)
         hits = validate_skill.check_privacy(ROOT, errors, warnings)
+        validate_skill.check_strict(ROOT, errors, warnings)
         self.assertEqual(errors, [])
         self.assertGreater(links, 10)
         self.assertEqual(cases, 22)
         self.assertEqual(hits, 0)
+
+    def test_strict_detects_version_mismatch(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "plugin.json").write_text('{"version": "1.0.0"}', encoding="utf-8")
+            (root / ".claude-plugin").mkdir()
+            (root / ".claude-plugin" / "plugin.json").write_text('{"version": "2.0.0"}', encoding="utf-8")
+            errors: list[str] = []
+            warnings: list[str] = []
+            validate_skill.check_strict(root, errors, warnings)
+            self.assertTrue(any("版本不一致" in e for e in errors))
+
+
+class BaselineDeltaTests(unittest.TestCase):
+    def test_baseline_delta_cli(self):
+        import subprocess
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp) / "baseline.json"
+            first = subprocess.run(
+                [sys.executable, str(ROOT / "scripts" / "eval_trigger.py"), "--json"],
+                capture_output=True, text=True, check=True,
+            )
+            base.write_text(first.stdout, encoding="utf-8")
+            second = subprocess.run(
+                [sys.executable, str(ROOT / "scripts" / "eval_trigger.py"), "--json", "--baseline", str(base)],
+                capture_output=True, text=True, check=True,
+            )
+            payload = json.loads(second.stdout)
+            self.assertEqual(payload["delta"]["f1"], 0.0)
 
 
 if __name__ == "__main__":

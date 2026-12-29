@@ -1,0 +1,14 @@
+{
+  "name": "prompt-architect-marketplace",
+  "owner": {
+    "name": "wjj-cyber",
+    "url": "https://github.com/wjj-cyber"
+  },
+  "plugins": [
+    {
+      "name": "prompt-architect",
+      "source": "./",
+      "description": "提示词架构师技能包：十层架构、五类模板与确定性质量门禁"
+    }
+  ]
+}

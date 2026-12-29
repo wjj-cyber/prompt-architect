@@ -1,0 +1,18 @@
+repos:
+  - repo: local
+    hooks:
+      - id: validate-skill
+        name: Validate skill structure, links and privacy
+        entry: python scripts/validate_skill.py
+        language: system
+        pass_filenames: false
+      - id: eval-trigger
+        name: Offline trigger eval
+        entry: python scripts/eval_trigger.py
+        language: system
+        pass_filenames: false
+      - id: unittest
+        name: Unit tests
+        entry: python -m unittest discover -s tests
+        language: system
+        pass_filenames: false
