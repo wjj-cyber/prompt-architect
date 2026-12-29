@@ -1,10 +1,10 @@
 {
   "generator": "scripts/build_index.py (do not edit by hand)",
   "name": "prompt-architect",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "spec": "agentskills.io/specification",
   "counts": {
-    "prompts": 144,
+    "prompts": 160,
     "patterns": 30,
     "lexicons": 11,
     "workflows": 1,
@@ -1444,6 +1444,215 @@
       ],
       "models": "通用 / Flux / GPT-image",
       "file": "assets/prompt-library/image.md"
+    },
+    {
+      "id": "P-M01",
+      "title": "图片题 → Midjourney V8.2 / V7",
+      "category": "model-adapted",
+      "tags": [
+        "模型适配",
+        "Midjourney",
+        "参数",
+        "风格化"
+      ],
+      "models": "Midjourney V8.2 / V7",
+      "file": "assets/prompt-library/model-adapted.md"
+    },
+    {
+      "id": "P-M02",
+      "title": "图片题 → FLUX.2",
+      "category": "model-adapted",
+      "tags": [
+        "模型适配",
+        "FLUX.2",
+        "自然语言",
+        "主体前置"
+      ],
+      "models": "FLUX.2 / FLUX.3",
+      "file": "assets/prompt-library/model-adapted.md"
+    },
+    {
+      "id": "P-M03",
+      "title": "图片题 → GPT-image（1.5 / 2）",
+      "category": "model-adapted",
+      "tags": [
+        "模型适配",
+        "GPT-image",
+        "指令式",
+        "版面"
+      ],
+      "models": "GPT-image 1.5 / 2",
+      "file": "assets/prompt-library/model-adapted.md"
+    },
+    {
+      "id": "P-M04",
+      "title": "图片题 → Nano Banana Pro（Gemini 3 Pro Image）",
+      "category": "model-adapted",
+      "tags": [
+        "模型适配",
+        "Nano Banana Pro",
+        "中文",
+        "多轮编辑"
+      ],
+      "models": "Nano Banana Pro",
+      "file": "assets/prompt-library/model-adapted.md"
+    },
+    {
+      "id": "P-M05",
+      "title": "图片题 → Seedream / 即梦 5.0 / 5.5",
+      "category": "model-adapted",
+      "tags": [
+        "模型适配",
+        "Seedream",
+        "即梦",
+        "中文海报"
+      ],
+      "models": "Seedream 5.0 / 5.5 · 即梦",
+      "file": "assets/prompt-library/model-adapted.md"
+    },
+    {
+      "id": "P-M06",
+      "title": "图片题 → Stable Diffusion / SDXL",
+      "category": "model-adapted",
+      "tags": [
+        "模型适配",
+        "SDXL",
+        "标签式",
+        "Negative Prompt"
+      ],
+      "models": "Stable Diffusion / SDXL",
+      "file": "assets/prompt-library/model-adapted.md"
+    },
+    {
+      "id": "P-M07",
+      "title": "图片题 → Ideogram v3 / v4",
+      "category": "model-adapted",
+      "tags": [
+        "模型适配",
+        "Ideogram",
+        "文字渲染",
+        "海报"
+      ],
+      "models": "Ideogram v3 / v4",
+      "file": "assets/prompt-library/model-adapted.md"
+    },
+    {
+      "id": "P-M08",
+      "title": "图片题 → Recraft v4 / v4.1",
+      "category": "model-adapted",
+      "tags": [
+        "模型适配",
+        "Recraft",
+        "矢量",
+        "品牌设计"
+      ],
+      "models": "Recraft v4 / v4.1",
+      "file": "assets/prompt-library/model-adapted.md"
+    },
+    {
+      "id": "P-M09",
+      "title": "视频题 → Veo 3.1",
+      "category": "model-adapted",
+      "tags": [
+        "模型适配",
+        "Veo",
+        "散文",
+        "原生音频"
+      ],
+      "models": "Veo 3.1",
+      "file": "assets/prompt-library/model-adapted.md"
+    },
+    {
+      "id": "P-M10",
+      "title": "视频题 → Kling 3.0 / V4",
+      "category": "model-adapted",
+      "tags": [
+        "模型适配",
+        "Kling",
+        "中文",
+        "多镜头"
+      ],
+      "models": "Kling 3.0 / V4",
+      "file": "assets/prompt-library/model-adapted.md"
+    },
+    {
+      "id": "P-M11",
+      "title": "视频题 → Seedance 2.0 / 2.5",
+      "category": "model-adapted",
+      "tags": [
+        "模型适配",
+        "Seedance",
+        "导演式",
+        "多模态参考"
+      ],
+      "models": "Seedance 2.0 / 2.5",
+      "file": "assets/prompt-library/model-adapted.md"
+    },
+    {
+      "id": "P-M12",
+      "title": "视频题 → Runway Gen-4 / 4.5",
+      "category": "model-adapted",
+      "tags": [
+        "模型适配",
+        "Runway",
+        "运动描述",
+        "图生视频"
+      ],
+      "models": "Runway Gen-4 / 4.5",
+      "file": "assets/prompt-library/model-adapted.md"
+    },
+    {
+      "id": "P-M13",
+      "title": "视频题 → Wan 万相 2.6",
+      "category": "model-adapted",
+      "tags": [
+        "模型适配",
+        "Wan",
+        "中文",
+        "多镜头",
+        "negative_prompt"
+      ],
+      "models": "Wan 2.6",
+      "file": "assets/prompt-library/model-adapted.md"
+    },
+    {
+      "id": "P-M14",
+      "title": "视频题 → Vidu Q2 / Q3 / Q4",
+      "category": "model-adapted",
+      "tags": [
+        "模型适配",
+        "Vidu",
+        "公式法",
+        "首尾帧"
+      ],
+      "models": "Vidu Q3 / Q4",
+      "file": "assets/prompt-library/model-adapted.md"
+    },
+    {
+      "id": "P-M15",
+      "title": "视频题 → Hailuo 02 / 2.3",
+      "category": "model-adapted",
+      "tags": [
+        "模型适配",
+        "Hailuo",
+        "运镜指令",
+        "简短"
+      ],
+      "models": "Hailuo 02 / 2.3",
+      "file": "assets/prompt-library/model-adapted.md"
+    },
+    {
+      "id": "P-M16",
+      "title": "视频题 → Luma Ray3 / PixVerse V7",
+      "category": "model-adapted",
+      "tags": [
+        "模型适配",
+        "Luma",
+        "PixVerse",
+        "时间轴"
+      ],
+      "models": "Luma Ray3 / PixVerse V7",
+      "file": "assets/prompt-library/model-adapted.md"
     },
     {
       "id": "P-T09",

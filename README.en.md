@@ -4,10 +4,10 @@
 
 [简体中文](README.md) | English
 
-![version](https://img.shields.io/badge/version-1.10.0-0B0D10?style=flat-square)
+![version](https://img.shields.io/badge/version-1.11.0-0B0D10?style=flat-square)
 ![license](https://img.shields.io/badge/license-MIT-B6FF3C?style=flat-square)
 ![spec](https://img.shields.io/badge/Agent%20Skills-spec%20aligned-0B0D10?style=flat-square)
-![prompts](https://img.shields.io/badge/prompts-144-B6FF3C?style=flat-square)
+![prompts](https://img.shields.io/badge/prompts-160-B6FF3C?style=flat-square)
 
 ## What is this?
 
@@ -46,7 +46,7 @@ Avoid: saturated promo colors, neon, plastic highlights, centered clutter, extra
 - **Methodology** — ten-layer architecture, three entry modes (inspiration / intent / upgrade), five-step workflow, framework mapping (RTF, CO-STAR, CRISPE, five elements, timeline formula).
 - **Aesthetics & design taste** — 24 compositions, 30 named palettes, typography guide, 10-dimension scorecard, 12 aesthetic presets, anti-cliché list, `DESIGN.md` template.
 - **Vocabularies** — 11 bilingual (ZH/EN) lexicons: 100+ art styles, 10 AIGC delivery scenarios, visual / audio / narrative / anti-pattern word swaps.
-- **Ready to use** — **144** copy-paste prompts, **30** pattern cards, 8 fill-in templates, **22** AIGC workflows (inpainting, outpainting, recolor, outfit swap, restoration, multi-image consistency, image-to-video…).
+- **Ready to use** — **160** copy-paste prompts, **30** pattern cards, 8 fill-in templates, **22** AIGC workflows (inpainting, outpainting, recolor, outfit swap, restoration, multi-image consistency, image-to-video…).
 - **Tooling** — prompt quality gate, skill validator, trigger evals, quality assertions, library search, generated catalog: all zero-dependency Python stdlib.
 - **Engineering** — agent-neutral, aligned with the public Agent Skills spec, installable across agents, MIT licensed.
 

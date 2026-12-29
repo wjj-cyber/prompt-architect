@@ -1,11 +1,11 @@
 ---
 name: prompt-architect
-description: "提示词架构师：把创作需求写成导演级、制作级的提示词，并陪用户把灵感聊出来。当用户处于三类场景时应使用本技能：①不知道做什么、想找创意（帮定题材/画风/材质，给 3+1 个方向）；②只有文字想法、没有参考图（主动问清关键信息，边问边给草稿）；③给了参考图/首帧/视频/音频（提取视觉/运动/声音 DNA，升级提示词）。凡是在写、改、审 prompt 或提示词时应使用本技能：视频生成（可灵、即梦、Veo、Sora、Runway）、图像生成（Midjourney、Flux、Stable Diffusion）、LLM 系统提示词与人设（GLM、GPT、Claude 等）、小说/长文与报告文案提示词。用户不提'提示词'也应触发：说'不知道拍什么''帮我出个创意''该怎么描述''出图手崩/视频糊/风格不对，帮我改'、贴 prompt 求评价。内置十层架构与'先立宪、再演戏'方法论，以及可复用的模板与自检脚本。"
+description: "提示词架构师：把创作需求写成导演级、制作级的提示词，并陪用户把灵感聊出来。当用户处于三类场景时应使用本技能：①不知道做什么、想找创意（帮定题材/画风/材质，给 3+1 个方向）；②只有文字想法、没有参考图（主动问清关键信息，边问边给草稿）；③给了参考图/首帧/视频/音频（提取视觉/运动/声音 DNA，升级提示词）。凡是在写、改、审 prompt 或提示词时应使用本技能：视频生成（Veo、可灵 Kling、Seedance、即梦、Runway、万相 Wan、Hailuo、Vidu、PixVerse）、图像生成（Midjourney、FLUX、Stable Diffusion、GPT-image、Nano Banana、Seedream、Ideogram、Recraft）、LLM 系统提示词与人设（GLM、GPT、Claude 等）、小说/长文与报告文案提示词。用户不提'提示词'也应触发：说'不知道拍什么''帮我出个创意''该怎么描述''出图手崩/视频糊/风格不对，帮我改'、贴 prompt 求评价。内置十层架构与'先立宪、再演戏'方法论，以及可复用的模板与自检脚本。"
 license: MIT
 compatibility: Optional Python 3.8+ for bundled scripts; no network or OS-specific access required.
 metadata:
   author: wjj-cyber
-  version: "1.10.0"
+  version: "1.11.0"
   spec: agentskills.io/specification
 agent_created: true
 ---
@@ -176,7 +176,9 @@ agent_created: true
 | 逐句核查颗粒度、机位四要素、数字纪律 | [references/precision.md](references/precision.md) |
 | 写视频/动画提示词、需要案例复盘与可复用模板 | [references/video-anatomy.md](references/video-anatomy.md) |
 | 换媒介（图像/长文/报告/系统提示词） | [references/cross-media.md](references/cross-media.md) |
-| 按具体模型调整长度、格式、音频与负面词 | [references/model-playbooks.md](references/model-playbooks.md) |
+| 按具体模型调整长度、格式、参数、音频与负面词 | [references/model-playbooks.md](references/model-playbooks.md)（2026-12 版：图片 10 类 / 视频 12 类模型矩阵） |
+| 看同一创意怎么写给不同模型 | [assets/prompt-library/model-adapted.md](assets/prompt-library/model-adapted.md)（16 条同题多模型，`--tag 模型适配`） |
+| 按模型筛提示词 | `python scripts/prompt_library.py --model kling` / `--models` 看覆盖统计 |
 | 锁角色/场景/道具一致性与参考素材职责 | [references/consistency.md](references/consistency.md) |
 | 记录参数、单变量 A/B 与复现 | [references/parameter-log.md](references/parameter-log.md) + [assets/templates/run-log.md](assets/templates/run-log.md) |
 | 信息不足、翻车归因、停止条件 | [references/failure-recovery.md](references/failure-recovery.md) |

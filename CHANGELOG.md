@@ -1,5 +1,15 @@
 # 更新日志
 
+## v1.11.0 — 2026-12-29
+
+**模型适配全面补齐（2026-12 版）**
+
+- 重写 `references/model-playbooks.md`：新增图片 10 类模型矩阵（Midjourney V8.2/V7、FLUX.2/Kontext/FLUX.3、GPT-image、Nano Banana Pro、Seedream/即梦 5.x、Ideogram v3/v4、Recraft v4、SDXL、Firefly、Wan 文生图）与视频 12 类模型矩阵（Veo 3.1、Kling 2.5–V4、Seedance 2.x、Hailuo 02、Runway Gen-4/4.5、Wan 2.5/2.6、Vidu Q2–Q4、PixVerse V6/V7、Luma Ray3、Pika 2.5、Sora 2 已停服说明）；补充参数语法速查、负面词真相、能力横向对比（音频 / 首尾帧 / 多镜头 / 多模态参考）、跨模型迁移四步与更新后的重试诊断表。
+- 新增 `assets/prompt-library/model-adapted.md`：16 条「同题多模型」样例（图片题 8 条：MJ / FLUX.2 / GPT-image / Nano Banana Pro / Seedream / SDXL / Ideogram / Recraft；视频题 8 条：Veo 3.1 / Kling 3.0 / Seedance 2.0 / Runway / Wan 2.6 / Vidu / Hailuo 02 / Luma），每条带「适配要点」。
+- `scripts/prompt_library.py`：新增 `--model <名称>` 按目标模型过滤（支持别名，如 mj→Midjourney、可灵→Kling、即梦→Seedream）、`--models` 覆盖统计，并解析显示「适配要点」。
+- `SKILL.md` 描述与实际能力同步：补充 Kling / Seedance / Wan / Hailuo / Vidu / PixVerse / GPT-image / Nano Banana / Seedream / Ideogram / Recraft 等模型名，导航增加模型适配与同题样例入口。
+- 成品提示词扩至 **160 条**；清单版本同步 1.11.0。
+
 ## v1.10.0 — 2026-12-29
 
 **项目主页与可发现性改造：一句话说清、更吸引人、更易被关注**

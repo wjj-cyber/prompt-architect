@@ -89,7 +89,7 @@ class EvalQualityTests(unittest.TestCase):
         )
         payload = json.loads(proc.stdout)
         self.assertEqual(payload["summary"]["pass_rate"], 1.0)
-        self.assertEqual(payload["summary"]["total"], 16)
+        self.assertEqual(payload["summary"]["total"], 17)
 
 
 class ExtendedRuleTests(unittest.TestCase):
@@ -107,9 +107,9 @@ class PromptLibraryTests(unittest.TestCase):
     def test_library_entries_complete(self):
         import prompt_library
         entries = prompt_library.load_entries()
-        self.assertEqual(len(entries), 144)
+        self.assertEqual(len(entries), 160)
         self.assertTrue(all(e["prompt"] and e["title"] for e in entries))
-        self.assertEqual(len({e["id"] for e in entries}), 144)
+        self.assertEqual(len({e["id"] for e in entries}), 160)
         patterns = prompt_library.load_patterns()
         self.assertEqual(len(patterns), 30)
         self.assertTrue(all(p["template"] and p["title"] for p in patterns))
@@ -118,7 +118,8 @@ class PromptLibraryTests(unittest.TestCase):
                     "assets/lexicon/typography.md", "references/art-direction.md",
                     "assets/templates/moodboard.md", "examples/04-art-direction.md",
                     "references/design-taste.md", "assets/lexicon/design-cliches.md",
-                    "assets/templates/design-md.md", "examples/05-design-taste.md"):
+                    "assets/templates/design-md.md", "examples/05-design-taste.md",
+                    "assets/prompt-library/model-adapted.md"):
             self.assertTrue((ROOT / rel).is_file(), rel)
 
     def test_show_and_lexicon_query(self):
@@ -133,6 +134,22 @@ class PromptLibraryTests(unittest.TestCase):
             capture_output=True, text=True, check=True,
         )
         self.assertIn("backlighting", lex.stdout)
+
+    def test_model_filter_and_adaptation(self):
+        import subprocess
+        import prompt_library
+        alias_hits = prompt_library.model_matches("Midjourney V8.2 / V7", "mj")
+        self.assertTrue(alias_hits)
+        entry = prompt_library.load_by_id("P-M11")
+        self.assertIn("@图片1", entry["prompt"])
+        self.assertIn("导演式", entry["适配要点"])
+        res = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "prompt_library.py"), "--model", "kling", "--json"],
+            capture_output=True, text=True, check=True,
+        )
+        ids = [e["id"] for e in json.loads(res.stdout)]
+        self.assertIn("P-M10", ids)
+        self.assertTrue(all(i.startswith("P-") for i in ids))
 
 
 class BaselineDeltaTests(unittest.TestCase):

@@ -159,6 +159,16 @@
         {"type": "regex_forbid", "value": "紫蓝渐变按钮|氛围感|高级感"},
         {"type": "script_errors_max", "value": 0}
       ]
+    },
+    {
+      "id": "Q17",
+      "title": "模型适配：Seedance 2.0 导演式",
+      "library_id": "P-M11",
+      "assertions": [
+        {"type": "contains_all", "values": ["@图片1", "@图片2", "0–3s", "尾帧", "约束"]},
+        {"type": "no_pii", "value": true},
+        {"type": "script_errors_max", "value": 0}
+      ]
     }
   ]
 }

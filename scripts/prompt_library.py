@@ -38,7 +38,7 @@ def load_entries() -> list[dict]:
             start = m.end()
             end = matches[idx + 1].start() if idx + 1 < len(matches) else len(text)
             body = text[start:end]
-            meta = dict(re.findall(r"(?m)^-\s*(适用|标签|模型)：(.+?)\s*$", body))
+            meta = dict(re.findall(r"(?m)^-\s*(适用|标签|模型|适配要点)：(.+?)\s*$", body))
             fence = FENCE_RE.search(body)
             entries.append({
                 "id": m.group(1),
@@ -47,10 +47,33 @@ def load_entries() -> list[dict]:
                 "适用": meta.get("适用", ""),
                 "标签": [t.strip() for t in meta.get("标签", "").split(",") if t.strip()],
                 "模型": meta.get("模型", ""),
+                "适配要点": meta.get("适配要点", ""),
                 "prompt": fence.group(1).strip() if fence else "",
                 "file": f"assets/prompt-library/{path.name}",
             })
     return entries
+
+
+MODEL_ALIASES = {
+    "mj": ["midjourney", "mj"], "midjourney": ["midjourney", "mj"],
+    "sd": ["sdxl", "stable diffusion", "sd"], "sdxl": ["sdxl", "stable diffusion", "sd"],
+    "flux": ["flux"], "veo": ["veo"], "sora": ["sora"],
+    "kling": ["kling", "可灵"], "可灵": ["kling", "可灵"],
+    "seedance": ["seedance"], "seedream": ["seedream", "即梦"], "即梦": ["seedream", "即梦"],
+    "runway": ["runway"], "wan": ["wan", "万相", "通义"], "万相": ["wan", "万相", "通义"],
+    "hailuo": ["hailuo", "minimax", "海螺"], "海螺": ["hailuo", "minimax", "海螺"],
+    "gpt-image": ["gpt-image", "gpt image"], "nano-banana": ["nano banana"], "nano": ["nano banana"],
+    "ideogram": ["ideogram"], "recraft": ["recraft"], "vidu": ["vidu"], "pixverse": ["pixverse"],
+    "luma": ["luma"], "pika": ["pika"], "firefly": ["firefly"], "kontext": ["kontext", "flux"],
+    "即梦seedream": ["seedream", "即梦"],
+}
+
+
+def model_matches(model_field: str, query: str) -> bool:
+    q = query.strip().lower()
+    keys = MODEL_ALIASES.get(q, [q])
+    field = model_field.lower()
+    return any(k in field for k in keys)
 
 
 def load_by_id(pid: str) -> dict | None:
@@ -63,9 +86,9 @@ def show(entry: dict) -> None:
     print()
     print(entry["prompt"])
     print()
-    tail = entry.get("adaptation", "")
+    tail = entry.get("适配要点", "")
     if tail:
-        print(tail)
+        print(f"适配要点：{tail}")
 
 
 def lexicon_query(name: str, keyword: str | None) -> None:
@@ -117,6 +140,8 @@ def main() -> int:
     ap.add_argument("--pattern", metavar="ID", help="Show one pattern card by ID")
     ap.add_argument("--category")
     ap.add_argument("--tag", help="Filter by tag")
+    ap.add_argument("--model", help="Filter by target model (e.g. kling, veo, midjourney, flux, 即梦)")
+    ap.add_argument("--models", action="store_true", help="Show model coverage stats")
     ap.add_argument("--query", help="Search title, tags and prompt text")
     ap.add_argument("--show", metavar="ID", help="Show one prompt by ID")
     ap.add_argument("--random", action="store_true", help="Show a random prompt")
@@ -152,6 +177,21 @@ def main() -> int:
         return 0
 
     entries = load_entries()
+    if args.models:
+        counts: dict[str, int] = {}
+        for e in entries:
+            for token in e["模型"].split("/"):
+                t = token.strip()
+                if t:
+                    counts[t] = counts.get(t, 0) + 1
+        if args.json:
+            print(json.dumps(counts, ensure_ascii=False, indent=2))
+        else:
+            print(f"模型覆盖（共 {len(entries)} 条提示词，按「模型」字段统计）：")
+            for name, cnt in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])):
+                print(f"  {name:<28} {cnt:>3} 条")
+            print("用 --model <名称> 过滤，如 --model kling / --model midjourney / --model 即梦。")
+        return 0
     if args.show or args.random:
         chosen = next((e for e in entries if e["id"].lower() == (args.show or "").lower()), None) if args.show else random.choice(entries)
         if chosen is None:
@@ -169,6 +209,8 @@ def main() -> int:
     if args.tag:
         t = args.tag.lower()
         filtered = [e for e in filtered if any(t in tag.lower() for tag in e["标签"])]
+    if args.model:
+        filtered = [e for e in filtered if model_matches(e["模型"], args.model)]
     if args.query:
         q = args.query.lower()
         filtered = [e for e in filtered if q in (e["title"] + " ".join(e["标签"]) + e["prompt"]).lower()]
