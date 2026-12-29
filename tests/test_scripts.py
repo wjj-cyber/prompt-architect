@@ -1,0 +1,69 @@
+"""Unit tests for the deterministic skill scripts."""
+
+from __future__ import annotations
+
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import check_prompt  # noqa: E402
+import eval_trigger  # noqa: E402
+import validate_skill  # noqa: E402
+
+
+class CheckPromptTests(unittest.TestCase):
+    def test_detects_duration_conflict(self):
+        findings = check_prompt.check("45 秒原创动画，中段有 15 秒连续剧情。")
+        self.assertIn(("ERROR", "A3", findings[0][2]), findings)
+
+    def test_detects_missing_seams(self):
+        findings = check_prompt.check("按 3 段切分：\n第 1 段：车把正后方 24mm 跟拍。\n第 2 段：跳下台阶。")
+        self.assertTrue(any(rule == "D2" and level == "ERROR" for level, rule, _ in findings))
+
+    def test_detects_numeric_mysticism(self):
+        findings = check_prompt.check("35% 墨黑，机高 10 厘米，电影感拉满，bad quality。")
+        rules = {rule for _, rule, _ in findings}
+        self.assertTrue({"B1", "B2", "E1"}.issubset(rules))
+
+    def test_clean_prompt_has_no_errors(self):
+        text = (
+            "【定义】15 秒原创黑色犯罪讽刺动画，同一座城市同一个夜晚。\n"
+            "【语言】纯二维手绘平面动画，丝网印刷与干笔飞白。\n"
+            "【感官】色盘：午夜蓝与酸性黄；亮色只许出现在功能性光源。静止元素保持清晰。\n"
+            "【节拍】按 1 段生成。严格衔接上一段尾帧，继承同一主体与道具；尾帧停在空碗与伸出的手。\n"
+            "【护航】禁止换脸与道具复制。"
+        )
+        self.assertFalse(any(level == "ERROR" for level, _, _ in check_prompt.check(text)))
+
+
+class EvalTriggerTests(unittest.TestCase):
+    def test_eval_set_and_offline_run(self):
+        cases = json.loads((ROOT / "evals" / "trigger-eval.json").read_text(encoding="utf-8"))["evals"]
+        self.assertEqual(len(cases), 22)
+        self.assertEqual(sum(c["should_trigger"] for c in cases), 12)
+        desc = eval_trigger.load_description(ROOT)
+        report = eval_trigger.evaluate_lexical(cases, desc)
+        self.assertGreater(report["metrics"]["accuracy"], 0.6)
+        self.assertGreater(report["metrics"]["recall"], 0.7)
+
+
+class ValidateSkillTests(unittest.TestCase):
+    def test_package_validation_passes(self):
+        errors: list[str] = []
+        warnings: list[str] = []
+        validate_skill.check_frontmatter(ROOT, errors, warnings, expect_name="prompt-architect")
+        links = validate_skill.check_links(ROOT, errors)
+        cases = validate_skill.check_evals(ROOT, errors)
+        hits = validate_skill.check_privacy(ROOT, errors, warnings)
+        self.assertEqual(errors, [])
+        self.assertGreater(links, 10)
+        self.assertEqual(cases, 22)
+        self.assertEqual(hits, 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

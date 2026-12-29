@@ -2,7 +2,7 @@
 
 > 先立宪，再演戏。
 
-把创作需求写成**导演级、制作级**的提示词，并陪用户把灵感聊出来。这是一份可直接放进 Agent / 大模型工作流的 Skill 包，核心是「十层架构」与「先锁不变量、再写变化」的方法论。
+把创作需求写成**导演级、制作级**的提示词，并陪用户把灵感聊出来。这是一份可直接放进 Agent / 大模型工作流的 Skill 包，核心是「十层架构」与「先锁不变量、再写变化」的方法论，并附带可复用的填空模板与确定性自检脚本。
 
 ## 适用媒介
 
@@ -42,27 +42,61 @@
 
 ```text
 .
-├── SKILL.md                      # 主技能：十层架构、五步工作流、六条原则、反模式
+├── SKILL.md                      # 主技能：十层架构、五步工作流、导航表
 ├── references/
 │   ├── creative-partner.md       # 三种场景接法、发散方法库、3+1 提案格式
 │   ├── precision.md              # 严谨度标尺：每句话写到什么颗粒度
-│   ├── video-anatomy.md          # 视频提示词逐层拆解、案例复盘与可复用模板
+│   ├── video-anatomy.md          # 视频提示词逐层拆解、案例复盘与模板
 │   ├── cross-media.md            # 图像/长文/报告/系统提示词的层名映射
 │   └── selfcheck.md              # 交付前自检清单
+├── assets/templates/             # 五类可直接填空的成品骨架
+│   ├── video.md
+│   ├── image.md
+│   ├── longform.md
+│   ├── report.md
+│   └── system-prompt.md
+├── scripts/                      # 零依赖 Python 3 工具
+│   ├── check_prompt.py           # 提示词机械质量门禁（映射 selfcheck 规则）
+│   ├── validate_skill.py         # 结构/链接/评测集/隐私扫描
+│   └── eval_trigger.py           # 22 条触发词离线基线评测
 ├── evals/
-│   └── trigger-eval.json         # 触发词测试集（22 条：12 正例 + 10 干扰项）
+│   └── trigger-eval.json         # 触发词测试集（12 正例 + 10 干扰项）
+├── tests/
+│   └── test_scripts.py           # 脚本单元测试（unittest）
+├── CHANGELOG.md
+├── CONTRIBUTING.md
 ├── LICENSE                       # MIT
 └── README.md
 ```
 
-## 使用方式
+## 快速开始
 
-将整个 `prompt-architect/` 目录放入你的 Agent 技能目录（例如 `skills/prompt-architect/`），确保 `SKILL.md` 位于目录根部；`references/` 与 `evals/` 与其保持相对路径即可。
+将整个 `prompt-architect/` 目录放入 Agent 技能目录（例如 `skills/prompt-architect/`），确保 `SKILL.md` 位于目录根部；`references/`、`assets/`、`scripts/` 与其保持相对路径即可。也可以直接阅读 `SKILL.md` 作为提示词写作规范。
 
-也可以直接阅读 `SKILL.md` 作为提示词写作规范使用。
+确定性工具均只用 Python 3 标准库：
+
+```bash
+# 1. 交付前对提示词做机械质量门禁（A3 时长冲突 / B2 数值玄学 / D2 接缝缺失 / E1 泛用负面词…）
+python scripts/check_prompt.py my_prompt.md
+
+# 2. 校验技能包结构、文件链接、评测集与隐私安全
+python scripts/validate_skill.py
+
+# 3. 离线回归 description 触发表现（无需 API/CLI）
+python scripts/eval_trigger.py
+
+# 4. 可选：用真实模型 CLI 复测触发率（读取 stdin，输出 YES/NO）
+python scripts/eval_trigger.py --model-cmd "your-cli -p"
+
+# 5. 运行脚本测试
+python -m unittest discover -s tests -v
+```
+
+注意：脚本只捕捉可机械判定的问题，不能替代 `references/selfcheck.md` 的语义自检与导演级判断。
 
 ## 版本
 
+- **v1.1.0**（2026-12-29）：补齐可执行工具链（提示词质量门禁、技能包校验、离线触发词评测）、5 类填空模板、CI 与测试；按 WorkBuddy 技能规范完善 frontmatter 与渐进式导航。
 - **v1.0.0**（2026-12-29）：首个开源版本，包含主技能、5 份参考文档与 22 条触发词测试集。
 
 ## 许可

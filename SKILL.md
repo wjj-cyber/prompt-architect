@@ -1,6 +1,7 @@
 ---
 name: prompt-architect
-description: "提示词架构师：把创作需求写成导演级、制作级的提示词，并陪用户把灵感聊出来。三类场景都用本技能：①用户不知道做什么、想找创意（帮定题材/画风/材质，给 3+1 个方向）；②只有文字想法、没有参考图（主动问清关键信息，边问边给草稿）；③给了参考图/首帧/视频/音频（提取视觉/运动/声音 DNA，升级提示词）。凡是用户在写、改、审 prompt 或提示词，就用本技能：视频生成（可灵、即梦、Veo、Sora、Runway）、图像生成（Midjourney、Flux、Stable Diffusion）、LLM 系统提示词与人设（GLM、GPT、Claude 等）、小说/长文与报告文案提示词。用户不提'提示词'也要用：说'不知道拍什么''帮我出个创意''该怎么描述''出图手崩/视频糊/风格不对，帮我改'、贴 prompt 求评价——都应使用本技能。内置十层架构与'先立宪、再演戏'方法论。"
+description: "提示词架构师：把创作需求写成导演级、制作级的提示词，并陪用户把灵感聊出来。当用户处于三类场景时应使用本技能：①不知道做什么、想找创意（帮定题材/画风/材质，给 3+1 个方向）；②只有文字想法、没有参考图（主动问清关键信息，边问边给草稿）；③给了参考图/首帧/视频/音频（提取视觉/运动/声音 DNA，升级提示词）。凡是在写、改、审 prompt 或提示词时应使用本技能：视频生成（可灵、即梦、Veo、Sora、Runway）、图像生成（Midjourney、Flux、Stable Diffusion）、LLM 系统提示词与人设（GLM、GPT、Claude 等）、小说/长文与报告文案提示词。用户不提'提示词'也应触发：说'不知道拍什么''帮我出个创意''该怎么描述''出图手崩/视频糊/风格不对，帮我改'、贴 prompt 求评价。内置十层架构与'先立宪、再演戏'方法论，以及可复用的模板与自检脚本。"
+agent_created: true
 ---
 
 # 提示词架构师
@@ -144,13 +145,20 @@ description: "提示词架构师：把创作需求写成导演级、制作级的
 
 ---
 
-## 七、参考文件
+## 七、渐进式资源导航
 
-- `references/creative-partner.md` — 三种场景（没想法 / 只有文字 / 有参考）的接法、发散方法库、3+1 提案格式、对话示例
-- `references/precision.md` — 严谨度标尺：每句话写到什么颗粒度才算合格（机位四要素、动作因果三拍、接缝句、数字纪律、精度预算）
-- `references/video-anatomy.md` — 视频提示词逐层拆解，含《合法盗窃》案例复盘与可复用模板
-- `references/cross-media.md` — 图像 / 长文 / 报告 / 系统提示词的层名映射与具体写法
-- `references/selfcheck.md` — 自检清单（打印级，逐项过）
-- `evals/trigger-eval.json` — 触发词测试集（22 条：12 该触发 + 10 干扰项）
+按需加载，不必一次读完；遇到具体任务再取对应文件：
 
-写完初稿后，务必用 selfcheck 过一遍再交付。自检抓到的每个问题都要回到对应层修，不要打补丁。
+| 何时需要 | 加载资源 |
+|---|---|
+| 判断用户处于哪档、怎么问、怎么给 3+1 提案 | [references/creative-partner.md](references/creative-partner.md) |
+| 逐句核查颗粒度、机位四要素、数字纪律 | [references/precision.md](references/precision.md) |
+| 写视频/动画提示词、需要案例复盘与可复用模板 | [references/video-anatomy.md](references/video-anatomy.md) |
+| 换媒介（图像/长文/报告/系统提示词） | [references/cross-media.md](references/cross-media.md) |
+| 交付前逐项过清单 | [references/selfcheck.md](references/selfcheck.md) |
+| 需要直接填空的成品骨架 | [assets/templates/video.md](assets/templates/video.md)、[image.md](assets/templates/image.md)、[longform.md](assets/templates/longform.md)、[report.md](assets/templates/report.md)、[system-prompt.md](assets/templates/system-prompt.md) |
+| 对成稿做确定性质量门禁 | [scripts/check_prompt.py](scripts/check_prompt.py) |
+| 验证技能包结构、链接与隐私安全 | [scripts/validate_skill.py](scripts/validate_skill.py) |
+| 回归测试 description 触发表现 | [scripts/eval_trigger.py](scripts/eval_trigger.py) + [evals/trigger-eval.json](evals/trigger-eval.json)（22 条：12 正例 + 10 干扰项） |
+
+**确定性脚本用法**：写完提示词先跑 `python scripts/check_prompt.py <文件>` 抓 A3/B2/D2/E1 等机械错误，再按 `references/selfcheck.md` 做语义自检。脚本只捕捉可判定的问题，不能替代导演级判断；自检抓到的每个问题都要回到对应层修，不要打补丁。

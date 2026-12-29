@@ -1,7 +1,7 @@
 {
   "skill_name": "prompt-architect",
   "purpose": "触发词测试集：验证 description 在真实用户语句上的触发表现。should_trigger=true 表示该用技能；false 表示不该用（近似干扰项）。",
-  "note": "自动优化循环（run_loop.py）需要 glm -p CLI；本环境不可用，可后续在 GLM Code 中运行。人工推演结果见下。",
+  "note": "离线基线评测：python scripts/eval_trigger.py（词面覆盖 + 阈值扫描，无需外部模型）；真实模型触发率可用 --model-cmd 指定支持 stdin 输入、输出 YES/NO 的 CLI 复测。",
   "evals": [
     {"id": 1, "model": "可灵", "query": "我想用可灵生成一段5秒的短片：江南水乡清晨，摇橹船穿过石桥，薄雾。帮我写个提示词，电影感一点", "should_trigger": true},
     {"id": 2, "model": "即梦", "query": "即梦老是把我的人物画崩，帮我重写这个提示词：a girl walking in tokyo, cinematic", "should_trigger": true},
