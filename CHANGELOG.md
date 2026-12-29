@@ -2,7 +2,7 @@
 
 ## v1.2.0 — 2026-12-29
 
-**参考 GitHub 高星开源项目，补齐跨 Agent 分发、案例库与治理能力**（参考清单见 `REFERENCES.md`）
+**补齐跨 Agent 分发、案例库与治理能力**
 
 - 新增可移植清单 `plugin.json`、`.claude-plugin/plugin.json`、`.claude-plugin/marketplace.json` 与 `AGENTS.md`，README 补齐 Claude Code / Codex / 通用 `npx skills add` 安装命令及「按问法找入口」映射表。
 - 新增 `examples/` 三个端到端案例（视频 POV 骑行 / 电影海报 / 电商客服系统提示词），呈现「需求 → 成品提示词 → 门禁核对」。
