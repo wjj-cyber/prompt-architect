@@ -1,5 +1,15 @@
 # 更新日志
 
+## v1.10.0 — 2026-12-29
+
+**项目主页与可发现性改造：一句话说清、更吸引人、更易被关注**
+
+- 重写 `README.md`：顶部 SVG 横幅与徽章、一句话定位、三个痛点对照、Before/After 示例、亮点总表、30 秒上手、按问法找入口、适合/不适合谁、质量基线。
+- 新增 `README.en.md` 英文首页、`FAQ.md`（11 问）、`ROADMAP.md`（路线图与已发布版本）。
+- 新增 `.github/ISSUE_TEMPLATE/`（bug / feature / prompt submission / config）与 `PULL_REQUEST_TEMPLATE.md`。
+- 澄清项目边界：不生成图片/视频、不调用 API，只负责把提示词写对、写全、写好看。
+- 清单与元数据版本同步 1.10.0；`index.json` 重新生成。
+
 ## v1.9.0 — 2026-12-29
 
 **对齐官方 Agent Skills 规范，补齐机器可读目录与学习路径**

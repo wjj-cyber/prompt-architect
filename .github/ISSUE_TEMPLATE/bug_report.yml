@@ -1,0 +1,32 @@
+name: 报告问题 / Bug report
+description: 脚本、校验、文档出错或行为不符合预期
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 贴出命令、报错与期望行为
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 运行 python scripts/check_prompt.py ...
+        2. 看到 ...
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 环境
+      placeholder: 操作系统 / Python 版本 / Agent（如适用）
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 已搜索过现有 issue，没有重复
+          required: true

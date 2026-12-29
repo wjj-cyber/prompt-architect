@@ -1,0 +1,29 @@
+name: 功能或内容建议 / Feature request
+description: 补充词库、审美预设、模式卡、成品提示词或校验规则
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 类型
+      options:
+        - 词库 / 画风 / 色板 / 构图
+        - 成品提示词
+        - 审美预设 / 设计品味
+        - AIGC 工作流
+        - 脚本 / 校验 / 评测
+        - 文档 / 翻译
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 想补充什么
+      description: 说清场景、想要的效果、为什么现有内容不够
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: 示例（可选）
+      description: 可以直接给一条提示词、一个色板或一段期望输出

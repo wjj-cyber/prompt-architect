@@ -1,0 +1,45 @@
+name: 投稿成品提示词 / Submit a prompt
+description: 提交一条经过实测的成品提示词进入成品库
+labels: ["prompt"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: 标题
+      placeholder: 例如：雨夜霓虹街口回眸
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: 标签
+      placeholder: 雨夜, 霓虹, 青橙
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: 提示词全文
+      description: 直接可复制，不要省略号与「略」
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: 实测模型与参数
+      placeholder: 模型 / 版本 / 比例 / 种子（可选）
+  - type: textarea
+    id: result
+    attributes:
+      label: 实测结果与坑点
+      description: 跑了几次、成功几次、容易崩在哪
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 自查
+      options:
+        - label: 已运行 python scripts/check_prompt.py 且 0 ERROR
+          required: true
+        - label: 内容为原创或已获得授权，不含个人隐私与品牌敏感信息
+          required: true

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 使用说明与常见问题
+    url: https://github.com/wjj-cyber/prompt-architect/blob/main/FAQ.md
+    about: 先看 FAQ 与 README，能解决大部分疑问
+  - name: 贡献指南
+    url: https://github.com/wjj-cyber/prompt-architect/blob/main/CONTRIBUTING.md
+    about: 提交前请先读这里

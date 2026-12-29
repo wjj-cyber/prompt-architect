@@ -5,7 +5,7 @@ license: MIT
 compatibility: Optional Python 3.8+ for bundled scripts; no network or OS-specific access required.
 metadata:
   author: wjj-cyber
-  version: "1.9.0"
+  version: "1.10.0"
   spec: agentskills.io/specification
 agent_created: true
 ---
