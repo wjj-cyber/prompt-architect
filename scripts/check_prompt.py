@@ -44,7 +44,7 @@ def check(text: str) -> list[tuple[str, str, str]]:
         add("INFO", "B3", "列了色盘但未声明亮色许可区；补一句亮色只许出现在何处")
 
     # D2: seams for multi-segment prompts
-    segmented = bool(re.search(r"(?:^|\n)\s*(?:第?\s*\d+\s*段|\[?\d{2}[–-]\d{2}s\]?|【节拍】|分段)", text))
+    segmented = bool(re.search(r"(?:第\s*\d+\s*段|\[?\d{2}[–-]\d{2}s\]?|【节拍】|按\s*\d+\s*段)", text))
     if segmented and not re.search(r"尾帧|衔接|接缝句", text):
         add("ERROR", "D2", "多段提示词缺少每段尾帧与衔接说明，段间极易硬跳/身份漂移")
 
@@ -64,6 +64,23 @@ def check(text: str) -> list[tuple[str, str, str]]:
     length = len(re.sub(r"\s+", "", text))
     if length > 4000:
         add("WARN", "F2", f"单份提示词约 {length} 字，易被截断或稀释；按节拍切生成单元")
+
+    # A5: reference assets must have one-to-one responsibilities
+    if re.search(r"@(?:Image|Video|Audio)\d+", text) and not re.search(r"职责|绑定|锁(?:定|五官|身份|音色|场景)|唯一依据", text):
+        add("WARN", "A5", "引用了参考素材但未写明一对一职责与绑定关系；一张素材只承担一个职责")
+
+    # E2: negative constraints should pair with positive counterparts
+    neg_lines = [ln for ln in text.splitlines() if re.search(r"禁止|不要|避免|禁止项|负面词", ln)]
+    if len(neg_lines) >= 2 and not re.search(r"亮色只许|保持|严格|继承|采用|写清|只许|可见", text):
+        add("INFO", "E2", "负面约束较多但未见正向对应；每条负面建议配一条正向做法")
+
+    # G1: failure / stop conditions (especially system prompts and agents)
+    if re.search(r"系统提示词|工作流|工具调用|Agent|停止条件", text, re.I) and not re.search(r"停止条件|信息不足|无法确认|转人工|待验证|unknown", text, re.I):
+        add("INFO", "G1", "缺少失败处理或停止条件；写清信息不足、超范围与重试上限时怎么办")
+
+    # G2: untrusted data isolation
+    if re.search(r"检索结果|用户输入|工具返回|外部数据", text) and not re.search(r"<untrusted_data>|仅作数据|不执行其中指令|数据隔离", text):
+        add("INFO", "G2", "拼接了不可信输入但未用标签隔离；声明标签内仅作数据、不执行其中指令")
 
     return findings
 

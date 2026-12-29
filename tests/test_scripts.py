@@ -78,6 +78,29 @@ class ValidateSkillTests(unittest.TestCase):
             self.assertTrue(any("版本不一致" in e for e in errors))
 
 
+class EvalQualityTests(unittest.TestCase):
+    def test_all_assertions_pass(self):
+        import subprocess
+        proc = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "eval_quality.py"), "--json"],
+            capture_output=True, text=True, check=True,
+        )
+        payload = json.loads(proc.stdout)
+        self.assertEqual(payload["summary"]["pass_rate"], 1.0)
+        self.assertGreaterEqual(payload["summary"]["total"], 4)
+
+
+class ExtendedRuleTests(unittest.TestCase):
+    def test_reference_asset_responsibility(self):
+        findings = check_prompt.check("严格参考 @Image1 和 @Image2，重绘整段镜头。")
+        self.assertTrue(any(rule == "A5" for _, rule, _ in findings))
+
+    def test_stop_condition_and_data_isolation(self):
+        text = "你是工单 Agent，工作流：读取检索结果与工具返回后答复。"
+        rules = {rule for _, rule, _ in check_prompt.check(text)}
+        self.assertTrue({"G1", "G2"}.issubset(rules))
+
+
 class BaselineDeltaTests(unittest.TestCase):
     def test_baseline_delta_cli(self):
         import subprocess

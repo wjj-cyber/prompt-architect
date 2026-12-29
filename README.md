@@ -51,11 +51,11 @@
 ├── SKILL.md                      # 主技能：十层架构、五步工作流、渐进式导航
 ├── AGENTS.md                     # Agent 中立精简入口
 ├── plugin.json / .claude-plugin/ # 可移植插件与 marketplace 清单
-├── references/                   # 五份按需加载的方法论文档
-├── assets/templates/             # 五类可直接填空的成品骨架
+├── references/                   # 12 份按需加载的方法论模块
+├── assets/templates/             # 五类提示词骨架 + 生成运行记录模板
 ├── examples/                     # 端到端案例（需求 → 成品提示词 → 门禁核对）
-├── scripts/                      # 零依赖 Python 3 工具
-├── evals/trigger-eval.json       # 触发词测试集（12 正例 + 10 干扰项）
+├── scripts/                      # 零依赖 Python 3 工具（含质量断言执行器）
+├── evals/                        # 触发词测试集 + 质量断言集
 ├── tests/test_scripts.py         # 脚本单元测试
 ├── REFERENCES.md                 # 开源项目参考与致谢
 ├── SECURITY.md / CODE_OF_CONDUCT.md / CITATION.cff / .editorconfig
@@ -79,7 +79,10 @@ python scripts/eval_trigger.py --baseline baseline.json
 # 4. 可选：用真实模型 CLI 复测触发率（读取 stdin，输出 YES/NO）
 python scripts/eval_trigger.py --model-cmd "your-cli -p"
 
-# 5. 运行单元测试
+# 5. 运行质量断言集（含反例检出测试）
+python scripts/eval_quality.py
+
+# 6. 运行单元测试
 python -m unittest discover -s tests -v
 ```
 
@@ -87,6 +90,7 @@ python -m unittest discover -s tests -v
 
 ## 版本
 
+- **v1.3.0**（2026-12-29）：补全模型适配、一致性锁定、参数复现、失败与停止条件、安全合规、上下文与输出契约、编排评估 7 大模块，新增质量断言集与运行记录模板。
 - **v1.2.0**（2026-12-29）：补齐多 Agent 清单与安装方式、`AGENTS.md`、端到端案例库、社区治理文件、`--strict` 校验与 `--baseline` 评测回归对比。
 - **v1.1.0**（2026-12-29）：可执行工具链（质量门禁、技能包校验、离线触发词评测）、5 类填空模板与测试。
 - **v1.0.0**（2026-12-29）：首个开源版本，含主技能、5 份参考文档与 22 条触发词测试集。

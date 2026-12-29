@@ -1,0 +1,44 @@
+{
+  "purpose": "提示词质量断言集：验证成品提示词的结构完整性与质量门禁的检出能力",
+  "cases": [
+    {
+      "id": "Q1",
+      "title": "视频 POV 闭环案例",
+      "file": "examples/01-video-pov.md",
+      "assertions": [
+        {"type": "contains_all", "values": ["【定义】", "【感官】", "尾帧", "静默", "亮色只许"]},
+        {"type": "contains_none", "values": ["电影感", "bad quality"]},
+        {"type": "script_errors_max", "value": 0}
+      ]
+    },
+    {
+      "id": "Q2",
+      "title": "图像海报案例",
+      "file": "examples/02-image-poster.md",
+      "assertions": [
+        {"type": "contains_all", "values": ["丝网印刷", "亮色只许", "--ar 16:9"]},
+        {"type": "contains_none", "values": ["氛围感", "高级感"]},
+        {"type": "script_errors_max", "value": 0}
+      ]
+    },
+    {
+      "id": "Q3",
+      "title": "系统提示词案例",
+      "file": "examples/03-system-prompt.md",
+      "assertions": [
+        {"type": "contains_all", "values": ["输出格式", "示例", "信息不足", "适用范围"]},
+        {"type": "contains_none", "values": ["请提供更多信息"]},
+        {"type": "script_errors_max", "value": 0}
+      ]
+    },
+    {
+      "id": "Q4",
+      "title": "反例：时长冲突与缺接缝（门禁应检出）",
+      "text": "45 秒原创动画，中段有 15 秒连续剧情。第 1 段：低角度仰拍，电影感拉满。第 2 段：跳下台阶。",
+      "assertions": [
+        {"type": "script_errors_min", "value": 2},
+        {"type": "rules_include", "values": ["A3", "D2"]}
+      ]
+    }
+  ]
+}

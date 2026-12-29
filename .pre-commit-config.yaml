@@ -11,6 +11,11 @@ repos:
         entry: python scripts/eval_trigger.py
         language: system
         pass_filenames: false
+      - id: eval-quality
+        name: Quality assertions
+        entry: python scripts/eval_quality.py
+        language: system
+        pass_filenames: false
       - id: unittest
         name: Unit tests
         entry: python -m unittest discover -s tests

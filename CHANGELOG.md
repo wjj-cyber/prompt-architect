@@ -1,5 +1,15 @@
 # 更新日志
 
+## v1.3.0 — 2026-12-29
+
+**功能模块补全：从「十层架构方法论」扩展到「上下文工程 + 一致性 + 安全合规 + 评测闭环」**
+
+- 新增 7 份方法论模块：`model-playbooks.md`（各模型格式/长度/音频/负面词与重试诊断）、`consistency.md`（设定库/编号引用/素材一对一职责/声音身份卡）、`parameter-log.md`（参数与复现记录）、`failure-recovery.md`（信息不足策略/停止条件/失败归因）、`safety-compliance.md`（授权/提示注入隔离/PII 与供应链）、`context-and-contracts.md`（上下文排序/缓存/输出契约/自由度校准）、`orchestration.md`（编排/评估闭环/何时不用）。
+- 新增 `assets/templates/run-log.md` 生成运行记录模板。
+- 新增 `evals/evals.json` 质量断言集与 `scripts/eval_quality.py` 断言执行器（含反例检出测试）。
+- `scripts/check_prompt.py` 扩展 A5 素材职责、E2 正负对应、G1 停止条件、G2 不可信数据隔离四条规则。
+- `SKILL.md` 更新渐进式导航表、反馈回路与适用边界；清单版本号同步至 1.3.0。
+
 ## v1.2.0 — 2026-12-29
 
 **补齐跨 Agent 分发、案例库与治理能力**

@@ -155,10 +155,20 @@ agent_created: true
 | 逐句核查颗粒度、机位四要素、数字纪律 | [references/precision.md](references/precision.md) |
 | 写视频/动画提示词、需要案例复盘与可复用模板 | [references/video-anatomy.md](references/video-anatomy.md) |
 | 换媒介（图像/长文/报告/系统提示词） | [references/cross-media.md](references/cross-media.md) |
+| 按具体模型调整长度、格式、音频与负面词 | [references/model-playbooks.md](references/model-playbooks.md) |
+| 锁角色/场景/道具一致性与参考素材职责 | [references/consistency.md](references/consistency.md) |
+| 记录参数、单变量 A/B 与复现 | [references/parameter-log.md](references/parameter-log.md) + [assets/templates/run-log.md](assets/templates/run-log.md) |
+| 信息不足、翻车归因、停止条件 | [references/failure-recovery.md](references/failure-recovery.md) |
+| 授权、提示注入隔离与隐私合规 | [references/safety-compliance.md](references/safety-compliance.md) |
+| 上下文排序、缓存、JSON Schema 与自由度校准 | [references/context-and-contracts.md](references/context-and-contracts.md) |
+| 任务编排、评估闭环与「何时不用本技能」 | [references/orchestration.md](references/orchestration.md) |
 | 交付前逐项过清单 | [references/selfcheck.md](references/selfcheck.md) |
 | 需要直接填空的成品骨架 | [assets/templates/video.md](assets/templates/video.md)、[image.md](assets/templates/image.md)、[longform.md](assets/templates/longform.md)、[report.md](assets/templates/report.md)、[system-prompt.md](assets/templates/system-prompt.md) |
 | 对成稿做确定性质量门禁 | [scripts/check_prompt.py](scripts/check_prompt.py) |
 | 验证技能包结构、链接与隐私安全 | [scripts/validate_skill.py](scripts/validate_skill.py) |
 | 回归测试 description 触发表现 | [scripts/eval_trigger.py](scripts/eval_trigger.py) + [evals/trigger-eval.json](evals/trigger-eval.json)（22 条：12 正例 + 10 干扰项） |
+| 跑质量断言集 | [scripts/eval_quality.py](scripts/eval_quality.py) + [evals/evals.json](evals/evals.json) |
 
-**确定性脚本用法**：写完提示词先跑 `python scripts/check_prompt.py <文件>` 抓 A3/B2/D2/E1 等机械错误，再按 `references/selfcheck.md` 做语义自检。脚本只捕捉可判定的问题，不能替代导演级判断；自检抓到的每个问题都要回到对应层修，不要打补丁。
+**何时不用本技能**：用户只问模型价格、订阅对比、安装报错、平台操作，或只要求翻译现成 prompt、写与提示词无关的文章时，不套十层架构（详见 `references/orchestration.md`）。
+
+**反馈回路**：起草 → `python scripts/check_prompt.py <文件>` 抓机械错误 → 按 `references/selfcheck.md` 做语义自检 → 回到对应层修 → 重跑至 0 ERROR 再交付。脚本只捕捉可判定的问题，不能替代导演级判断；自检抓到的每个问题都要回到对应层修，不要打补丁。
