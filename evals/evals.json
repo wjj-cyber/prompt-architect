@@ -120,6 +120,25 @@
         {"type": "max_lines", "value": 12},
         {"type": "contains_all", "values": ["2px", "无阴影"]}
       ]
+    },
+    {
+      "id": "Q13",
+      "title": "成品库：老照片修复与自然上色",
+      "library_id": "P-I48",
+      "assertions": [
+        {"type": "contains_all", "values": ["保留原有光线", "同一连续材质", "不添加新物件"]},
+        {"type": "regex_forbid", "value": "不要换脸"},
+        {"type": "script_errors_max", "value": 0}
+      ]
+    },
+    {
+      "id": "Q14",
+      "title": "成品库：华语流行女声",
+      "library_id": "P-A01",
+      "assertions": [
+        {"type": "contains_all", "values": ["人声", "配器", "[Verse 1]", "BPM 72"]},
+        {"type": "no_pii", "value": true}
+      ]
     }
   ]
 }

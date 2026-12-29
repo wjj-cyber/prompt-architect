@@ -147,14 +147,16 @@ agent_created: true
 
 ## 七、渐进式资源导航
 
-**先查再写**：动笔前先检索 `assets/lexicon/` 词库与 `assets/prompt-library/` 成品提示词库，取最接近的一条改写，而不是每次从零起笔。词库按类别各取 1–2 个词串成完整句子，不堆 30 个词；抽象氛围词必须翻成可拍摄的光、物、声现象。复制成品后按目标模型删改（见 `references/model-playbooks.md`），并跑 `scripts/check_prompt.py` 过门禁。
+**先查再写**：动笔前先按三件事定坐标——**交付场景**（`assets/lexicon/scenes.md`）、**画风**（`assets/lexicon/styles.md`）、**任务类型**（生成走十层；编辑/换色/扩图/修复等走 `assets/workflows/aigc-playbook.md` 的四段式）。再从 `assets/lexicon/` 词库与 `assets/prompt-library/` 120 条成品提示词里取最接近的一条改写，而不是每次从零起笔。词库按类别各取 1–2 个词串成完整句子，不堆 30 个词；一个画面只用一个主风格，混搭要写明主次；抽象氛围词必须翻成可拍摄的光、物、声现象。复制成品后按目标模型删改（见 `references/model-playbooks.md`），并跑 `scripts/check_prompt.py` 过门禁。
 
 按需加载，不必一次读完；遇到具体任务再取对应文件：
 
 | 何时需要 | 加载资源 |
 |---|---|
-| **找现成词**：光影/镜头/色彩/材质/声音/叙事/空泛词替换 | [assets/lexicon/visual.md](assets/lexicon/visual.md)、[audio.md](assets/lexicon/audio.md)、[narrative.md](assets/lexicon/narrative.md)、[anti-pattern-words.md](assets/lexicon/anti-pattern-words.md) |
-| **找现成提示词**：72 条可直接复制的成品 | `python scripts/prompt_library.py --list` / `--tag 雨夜` / `--show P-V05` |
+| **找现成词**：画风/光影/镜头/色彩/材质/声音/叙事/空泛词替换 | [assets/lexicon/styles.md](assets/lexicon/styles.md)、[visual.md](assets/lexicon/visual.md)、[audio.md](assets/lexicon/audio.md)、[narrative.md](assets/lexicon/narrative.md)、[anti-pattern-words.md](assets/lexicon/anti-pattern-words.md) |
+| **按交付场景查**：电商/社媒/品牌/空间/影视/游戏/办公/音频 | [assets/lexicon/scenes.md](assets/lexicon/scenes.md) |
+| **AIGC 工作流**：局部重绘/扩图/换背景/换色/换装/修复/多图一致/分镜/音乐/数字人/图生视频 | [assets/workflows/aigc-playbook.md](assets/workflows/aigc-playbook.md) |
+| **找现成提示词**：120 条可直接复制的成品 | `python scripts/prompt_library.py --list` / `--tag 画风` / `--show P-V05` |
 | **找模式卡片**：30 个分析/写作/创作/工程模式 | `python scripts/prompt_library.py --patterns` / `--pattern PAT-A01` |
 | **套框架**：RTF / CO-STAR / CRISPE / 五要素 / 时间轴公式 | [references/frameworks.md](references/frameworks.md) |
 | **查经验与症状修法**：官方共识、推理模型、翻车速查 | [references/experience-playbook.md](references/experience-playbook.md) |
