@@ -1,0 +1,29 @@
+{
+  "skill_name": "prompt-architect",
+  "purpose": "触发词测试集：验证 description 在真实用户语句上的触发表现。should_trigger=true 表示该用技能；false 表示不该用（近似干扰项）。",
+  "note": "自动优化循环（run_loop.py）需要 glm -p CLI；本环境不可用，可后续在 GLM Code 中运行。人工推演结果见下。",
+  "evals": [
+    {"id": 1, "model": "可灵", "query": "我想用可灵生成一段5秒的短片：江南水乡清晨，摇橹船穿过石桥，薄雾。帮我写个提示词，电影感一点", "should_trigger": true},
+    {"id": 2, "model": "即梦", "query": "即梦老是把我的人物画崩，帮我重写这个提示词：a girl walking in tokyo, cinematic", "should_trigger": true},
+    {"id": 3, "model": "Veo", "query": "Veo 3 不是能出声音吗，帮我写个带对白的15秒提示词：小咖啡店里下雨天，老板和熟客闲聊，英文对白", "should_trigger": true},
+    {"id": 4, "model": "Sora", "query": "帮我给 sora 写一段英文提示词，10秒，橘猫把桌上的牛奶杯推下桌慢动作，要能直接粘贴", "should_trigger": true},
+    {"id": 5, "model": "Runway", "query": "runway 文生视频那个框里该怎么描述？我想做个白色背景的香水产品旋转展示，帮我写好", "should_trigger": true},
+    {"id": 6, "model": "Midjourney", "query": "midjourney 出图手总是六根手指，这是我现在的 prompt，帮我改改：beautiful woman, close-up, 85mm", "should_trigger": true},
+    {"id": 7, "model": "Flux", "query": "flux 生成的人脸总像塑料，帮我优化下提示词：corporate team meeting photo", "should_trigger": true},
+    {"id": 8, "model": "Stable Diffusion", "query": "我 SD 的提示词出图总偏二次元，想改成写实胶片感，帮我改：1girl, school uniform", "should_trigger": true},
+    {"id": 9, "model": "GLM", "query": "帮我把这段话改成 GLM 能稳定执行的系统提示词：你是电商客服，回答要简短……", "should_trigger": true},
+    {"id": 10, "model": "GPT", "query": "想让 GPT 每次都输出 markdown 表格，帮我写个系统提示词", "should_trigger": true},
+    {"id": 11, "model": "Claude", "query": "Claude 写代码老是过度设计，帮我写个系统提示词约束它", "should_trigger": true},
+    {"id": 12, "model": "通用", "query": "帮我看看这个提示词写得怎么样，能不能优化：Cinematic wide shot of a lone astronaut...", "should_trigger": true},
+    {"id": 13, "model": "可灵/即梦", "query": "可灵和即梦哪个更适合做电商产品视频？价格和功能对比一下", "should_trigger": false},
+    {"id": 14, "model": "Midjourney", "query": "Midjourney 订阅哪个档位划算？现在还有什么平替", "should_trigger": false},
+    {"id": 15, "model": "Sora", "query": "Sora 2 什么时候向 Plus 用户开放？", "should_trigger": false},
+    {"id": 16, "model": "通用", "query": "提示词工程师这职业前景怎么样，值不值得转行", "should_trigger": false},
+    {"id": 17, "model": "通用", "query": "帮我总结这篇论文的核心观点，用三句话", "should_trigger": false},
+    {"id": 18, "model": "Stable Diffusion", "query": "Stable Diffusion 装插件报错 torch version mismatch 怎么解决", "should_trigger": false},
+    {"id": 19, "model": "Runway", "query": "Runway 的 video-to-video 在哪上传参考视频？", "should_trigger": false},
+    {"id": 20, "model": "通用", "query": "帮我翻译这段英文 prompt 成中文", "should_trigger": false},
+    {"id": 21, "model": "通用", "query": "写一篇介绍 AI 视频生成的公众号文章，1500字", "should_trigger": false},
+    {"id": 22, "model": "GPT/Claude", "query": "GPT 和 Claude 最近哪个写代码更强？", "should_trigger": false}
+  ]
+}
