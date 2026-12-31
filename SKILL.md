@@ -5,7 +5,7 @@ license: MIT
 compatibility: Optional Python 3.8+ for bundled scripts; no network or OS-specific access required.
 metadata:
   author: wjj-cyber
-  version: "1.11.0"
+  version: "1.12.0"
   spec: agentskills.io/specification
 agent_created: true
 ---
@@ -165,11 +165,11 @@ agent_created: true
 | **设计审美成品**：12 条页面/海报/幻灯片提示词 | [assets/prompt-library/design-taste.md](assets/prompt-library/design-taste.md)（`--tag 设计审美`） |
 | **审美词表**：原则/构图/配色/字体排版 | [assets/lexicon/aesthetics.md](assets/lexicon/aesthetics.md)、[compositions.md](assets/lexicon/compositions.md)、[palettes.md](assets/lexicon/palettes.md)、[typography.md](assets/lexicon/typography.md) |
 | **审美风格预设**：静奢/侘寂/北欧/无印/法式/美式复古/奶油/禅意/暗黑/青橙/胶片/黑白 | [assets/prompt-library/aesthetic-presets.md](assets/prompt-library/aesthetic-presets.md)（`--tag 审美预设`） |
-| **找现成词**：画风/光影/镜头/色彩/材质/声音/叙事/空泛词替换 | [assets/lexicon/styles.md](assets/lexicon/styles.md)、[visual.md](assets/lexicon/visual.md)、[audio.md](assets/lexicon/audio.md)、[narrative.md](assets/lexicon/narrative.md)、[anti-pattern-words.md](assets/lexicon/anti-pattern-words.md) |
+| **找现成词**：画风/光影/镜头/色彩/材质/声音/叙事/角色/场景/负面词/空泛词替换 | [assets/lexicon/styles.md](assets/lexicon/styles.md)、[visual.md](assets/lexicon/visual.md)、[audio.md](assets/lexicon/audio.md)、[narrative.md](assets/lexicon/narrative.md)、[characters.md](assets/lexicon/characters.md)、[environments.md](assets/lexicon/environments.md)、[negative-prompts.md](assets/lexicon/negative-prompts.md)、[anti-pattern-words.md](assets/lexicon/anti-pattern-words.md) |
 | **按交付场景查**：电商/社媒/品牌/空间/影视/游戏/办公/音频 | [assets/lexicon/scenes.md](assets/lexicon/scenes.md) |
 | **AIGC 工作流**：局部重绘/扩图/换背景/换色/换装/修复/多图一致/分镜/音乐/数字人/图生视频 | [assets/workflows/aigc-playbook.md](assets/workflows/aigc-playbook.md) |
-| **找现成提示词**：120 条可直接复制的成品 | `python scripts/prompt_library.py --list` / `--tag 画风` / `--show P-V05` |
-| **找模式卡片**：30 个分析/写作/创作/工程模式 | `python scripts/prompt_library.py --patterns` / `--pattern PAT-A01` |
+| **找现成提示词**：160 条可直接复制的成品 | `python scripts/prompt_library.py --list` / `--tag 画风` / `--show P-V05` |
+| **找模式卡片**：40 个分析/写作/创作/工程/音频/商业/视频模式 | `python scripts/prompt_library.py --patterns` / `--pattern PAT-A01` |
 | **套框架**：RTF / CO-STAR / CRISPE / 五要素 / 时间轴公式 | [references/frameworks.md](references/frameworks.md) |
 | **查经验与症状修法**：官方共识、推理模型、翻车速查 | [references/experience-playbook.md](references/experience-playbook.md) |
 | 判断用户处于哪档、怎么问、怎么给 3+1 提案 | [references/creative-partner.md](references/creative-partner.md) |

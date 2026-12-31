@@ -1,12 +1,12 @@
 {
   "generator": "scripts/build_index.py (do not edit by hand)",
   "name": "prompt-architect",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "spec": "agentskills.io/specification",
   "counts": {
-    "prompts": 160,
-    "patterns": 30,
-    "lexicons": 11,
+    "prompts": 200,
+    "patterns": 40,
+    "lexicons": 14,
     "workflows": 1,
     "templates": 8,
     "examples": 5,
@@ -29,6 +29,11 @@
       "path": "assets/lexicon/audio.md"
     },
     {
+      "name": "characters",
+      "title": "角色词库（中英对照 · 写人/角色必查）",
+      "path": "assets/lexicon/characters.md"
+    },
+    {
       "name": "compositions",
       "title": "构图库（24 种 · 中英对照 + 写法）",
       "path": "assets/lexicon/compositions.md"
@@ -39,9 +44,19 @@
       "path": "assets/lexicon/design-cliches.md"
     },
     {
+      "name": "environments",
+      "title": "场景环境词库（中英对照）",
+      "path": "assets/lexicon/environments.md"
+    },
+    {
       "name": "narrative",
       "title": "叙事与创意词库",
       "path": "assets/lexicon/narrative.md"
+    },
+    {
+      "name": "negative-prompts",
+      "title": "负面词库（中英对照 · 按失败模式分类）",
+      "path": "assets/lexicon/negative-prompts.md"
     },
     {
       "name": "palettes",
@@ -158,6 +173,62 @@
       "file": "assets/patterns/analysis/pat-a08.md"
     },
     {
+      "id": "PAT-AU01",
+      "title": "播客单集策划",
+      "category": "audio",
+      "purpose": "从选题到提纲到金句，产出可录制的单集方案",
+      "file": "assets/patterns/audio/pat-au01.md"
+    },
+    {
+      "id": "PAT-AU02",
+      "title": "有声书改编",
+      "category": "audio",
+      "purpose": "把书面章节转成适合朗读的口播稿",
+      "file": "assets/patterns/audio/pat-au02.md"
+    },
+    {
+      "id": "PAT-AU03",
+      "title": "广告配音脚本",
+      "category": "audio",
+      "purpose": "按时长写口播词，重音与节奏可直接录制",
+      "file": "assets/patterns/audio/pat-au03.md"
+    },
+    {
+      "id": "PAT-AU04",
+      "title": "音效氛围设计",
+      "category": "audio",
+      "purpose": "为一段画面逐点设计音效与静默",
+      "file": "assets/patterns/audio/pat-au04.md"
+    },
+    {
+      "id": "PAT-BC01",
+      "title": "商品卖点提炼",
+      "category": "commerce",
+      "purpose": "从参数与评价中提炼用户视角的卖点",
+      "file": "assets/patterns/commerce/pat-bc01.md"
+    },
+    {
+      "id": "PAT-BC02",
+      "title": "详情页结构",
+      "category": "commerce",
+      "purpose": "按转化逻辑排出详情页模块与文案",
+      "file": "assets/patterns/commerce/pat-bc02.md"
+    },
+    {
+      "id": "PAT-BC03",
+      "title": "直播话术脚本",
+      "category": "commerce",
+      "purpose": "按时间段写带货口播，留互动位",
+      "file": "assets/patterns/commerce/pat-bc03.md"
+    },
+    {
+      "id": "PAT-BC04",
+      "title": "用户画像与痛点",
+      "category": "commerce",
+      "purpose": "从评价与问答中提炼目标用户画像",
+      "file": "assets/patterns/commerce/pat-bc04.md"
+    },
+    {
       "id": "PAT-C01",
       "title": "三幕拆解",
       "category": "creative",
@@ -254,6 +325,20 @@
       "category": "engineering",
       "purpose": "检查拼接输入是否存在注入与泄露风险",
       "file": "assets/patterns/engineering/pat-e06.md"
+    },
+    {
+      "id": "PAT-VD01",
+      "title": "分镜表生成",
+      "category": "video",
+      "purpose": "把叙事文本转成带机位的分镜表",
+      "file": "assets/patterns/video/pat-vd01.md"
+    },
+    {
+      "id": "PAT-VD02",
+      "title": "卡点脚本",
+      "category": "video",
+      "purpose": "按 BGM 节拍写画面切换点",
+      "file": "assets/patterns/video/pat-vd02.md"
     },
     {
       "id": "PAT-W01",
@@ -1133,6 +1218,265 @@
       "file": "assets/prompt-library/image-more.md"
     },
     {
+      "id": "P-I57",
+      "title": "电商白底主图（运动鞋）",
+      "category": "image-more2",
+      "tags": [
+        "电商",
+        "白底",
+        "产品",
+        "主图"
+      ],
+      "models": "通用 / GPT-image / 即梦",
+      "file": "assets/prompt-library/image-more2.md"
+    },
+    {
+      "id": "P-I58",
+      "title": "美食俯拍（汉堡）",
+      "category": "image-more2",
+      "tags": [
+        "美食",
+        "俯拍",
+        "汉堡",
+        "商业"
+      ],
+      "models": "通用 / MJ / 即梦",
+      "file": "assets/prompt-library/image-more2.md"
+    },
+    {
+      "id": "P-I59",
+      "title": "建筑黄昏外观",
+      "category": "image-more2",
+      "tags": [
+        "建筑",
+        "黄金时刻",
+        "外观"
+      ],
+      "models": "通用 / MJ / Flux",
+      "file": "assets/prompt-library/image-more2.md"
+    },
+    {
+      "id": "P-I60",
+      "title": "国风工笔仕女",
+      "category": "image-more2",
+      "tags": [
+        "国风",
+        "工笔",
+        "仕女",
+        "传统"
+      ],
+      "models": "通用 / MJ / 即梦",
+      "file": "assets/prompt-library/image-more2.md"
+    },
+    {
+      "id": "P-I61",
+      "title": "二次元赛璐璐角色",
+      "category": "image-more2",
+      "tags": [
+        "二次元",
+        "赛璐璐",
+        "角色",
+        "立绘"
+      ],
+      "models": "通用 / MJ / SDXL",
+      "file": "assets/prompt-library/image-more2.md"
+    },
+    {
+      "id": "P-I62",
+      "title": "宠物狗肖像（金毛）",
+      "category": "image-more2",
+      "tags": [
+        "宠物",
+        "金毛",
+        "肖像",
+        "自然光"
+      ],
+      "models": "通用 / MJ / GPT-image",
+      "file": "assets/prompt-library/image-more2.md"
+    },
+    {
+      "id": "P-I63",
+      "title": "产品悬浮展示",
+      "category": "image-more2",
+      "tags": [
+        "产品",
+        "悬浮",
+        "创意",
+        "电商"
+      ],
+      "models": "通用 / Flux / GPT-image",
+      "file": "assets/prompt-library/image-more2.md"
+    },
+    {
+      "id": "P-I64",
+      "title": "写实老人肖像",
+      "category": "image-more2",
+      "tags": [
+        "人像",
+        "老人",
+        "纪实",
+        "皱纹"
+      ],
+      "models": "通用 / MJ / Flux",
+      "file": "assets/prompt-library/image-more2.md"
+    },
+    {
+      "id": "P-I65",
+      "title": "概念艺术场景（浮空岛）",
+      "category": "image-more2",
+      "tags": [
+        "概念艺术",
+        "浮空岛",
+        "场景",
+        "幻想"
+      ],
+      "models": "通用 / MJ / SDXL",
+      "file": "assets/prompt-library/image-more2.md"
+    },
+    {
+      "id": "P-I66",
+      "title": "赛博朋克夜市摊",
+      "category": "image-more2",
+      "tags": [
+        "赛博朋克",
+        "夜市",
+        "霓虹",
+        "场景"
+      ],
+      "models": "通用 / MJ / SDXL",
+      "file": "assets/prompt-library/image-more2.md"
+    },
+    {
+      "id": "P-I67",
+      "title": "美式复古餐厅（Diner）",
+      "category": "image-more2",
+      "tags": [
+        "美式复古",
+        "餐厅",
+        "霓虹",
+        "怀旧"
+      ],
+      "models": "通用 / MJ / GPT-image",
+      "file": "assets/prompt-library/image-more2.md"
+    },
+    {
+      "id": "P-I68",
+      "title": "微距水珠",
+      "category": "image-more2",
+      "tags": [
+        "微距",
+        "水珠",
+        "抽象",
+        "自然"
+      ],
+      "models": "通用 / MJ / Flux",
+      "file": "assets/prompt-library/image-more2.md"
+    },
+    {
+      "id": "P-I69",
+      "title": "极简产品包装盒",
+      "category": "image-more2",
+      "tags": [
+        "包装",
+        "极简",
+        "品牌提案",
+        "设计"
+      ],
+      "models": "通用 / GPT-image / 即梦",
+      "file": "assets/prompt-library/image-more2.md"
+    },
+    {
+      "id": "P-I70",
+      "title": "儿童插画兔子",
+      "category": "image-more2",
+      "tags": [
+        "儿童插画",
+        "兔子",
+        "温暖",
+        "手绘"
+      ],
+      "models": "通用 / MJ / GPT-image",
+      "file": "assets/prompt-library/image-more2.md"
+    },
+    {
+      "id": "P-I71",
+      "title": "城市夜景俯拍",
+      "category": "image-more2",
+      "tags": [
+        "城市",
+        "夜景",
+        "俯拍",
+        "光轨"
+      ],
+      "models": "通用 / MJ / SDXL",
+      "file": "assets/prompt-library/image-more2.md"
+    },
+    {
+      "id": "P-I72",
+      "title": "服装平铺（Flat lay）",
+      "category": "image-more2",
+      "tags": [
+        "服装",
+        "平铺",
+        "电商",
+        "搭配"
+      ],
+      "models": "通用 / GPT-image / 即梦",
+      "file": "assets/prompt-library/image-more2.md"
+    },
+    {
+      "id": "P-I73",
+      "title": "汽车广告图（山道）",
+      "category": "image-more2",
+      "tags": [
+        "汽车",
+        "广告",
+        "山道",
+        "动感"
+      ],
+      "models": "通用 / MJ / Flux",
+      "file": "assets/prompt-library/image-more2.md"
+    },
+    {
+      "id": "P-I74",
+      "title": "婚纱照（逆光海边）",
+      "category": "image-more2",
+      "tags": [
+        "婚纱",
+        "逆光",
+        "海边",
+        "写真"
+      ],
+      "models": "通用 / MJ / 即梦",
+      "file": "assets/prompt-library/image-more2.md"
+    },
+    {
+      "id": "P-I75",
+      "title": "森林晨雾风光",
+      "category": "image-more2",
+      "tags": [
+        "风光",
+        "森林",
+        "晨雾",
+        "丁达尔"
+      ],
+      "models": "通用 / MJ / SDXL",
+      "file": "assets/prompt-library/image-more2.md"
+    },
+    {
+      "id": "P-I76",
+      "title": "手机 UI 界面（深色）",
+      "category": "image-more2",
+      "tags": [
+        "UI",
+        "深色",
+        "移动端",
+        "界面"
+      ],
+      "models": "通用 / GPT-image / Nano Banana",
+      "file": "assets/prompt-library/image-more2.md"
+    },
+    {
       "id": "P-I25",
       "title": "敦煌飞天壁画风",
       "category": "image-styles",
@@ -1847,6 +2191,126 @@
       "file": "assets/prompt-library/text-more.md"
     },
     {
+      "id": "P-T25",
+      "title": "用户画像生成",
+      "category": "text-more2",
+      "tags": [
+        "用户画像",
+        "调研",
+        "电商"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text-more2.md"
+    },
+    {
+      "id": "P-T26",
+      "title": "会议纪要整理",
+      "category": "text-more2",
+      "tags": [
+        "会议纪要",
+        "结构化",
+        "团队"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text-more2.md"
+    },
+    {
+      "id": "P-T27",
+      "title": "产品命名 + Slogan",
+      "category": "text-more2",
+      "tags": [
+        "命名",
+        "slogan",
+        "品牌"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text-more2.md"
+    },
+    {
+      "id": "P-T28",
+      "title": "SEO 文章大纲",
+      "category": "text-more2",
+      "tags": [
+        "SEO",
+        "大纲",
+        "内容营销"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text-more2.md"
+    },
+    {
+      "id": "P-T29",
+      "title": "代码注释生成",
+      "category": "text-more2",
+      "tags": [
+        "代码",
+        "注释",
+        "开发"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text-more2.md"
+    },
+    {
+      "id": "P-T30",
+      "title": "单元测试设计",
+      "category": "text-more2",
+      "tags": [
+        "测试",
+        "单元测试",
+        "开发"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text-more2.md"
+    },
+    {
+      "id": "P-T31",
+      "title": "竞品分析框架",
+      "category": "text-more2",
+      "tags": [
+        "竞品",
+        "分析",
+        "产品"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text-more2.md"
+    },
+    {
+      "id": "P-T32",
+      "title": "翻译 + 术语表审校",
+      "category": "text-more2",
+      "tags": [
+        "翻译",
+        "术语表",
+        "审校"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text-more2.md"
+    },
+    {
+      "id": "P-T33",
+      "title": "直播带货话术（5 分钟一轮）",
+      "category": "text-more2",
+      "tags": [
+        "直播",
+        "带货",
+        "话术"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text-more2.md"
+    },
+    {
+      "id": "P-T34",
+      "title": "数据可视化建议",
+      "category": "text-more2",
+      "tags": [
+        "数据可视化",
+        "图表",
+        "报告"
+      ],
+      "models": "通用 LLM",
+      "file": "assets/prompt-library/text-more2.md"
+    },
+    {
       "id": "P-T01",
       "title": "七段式生产级系统提示词",
       "category": "text",
@@ -2254,6 +2718,136 @@
       ],
       "models": "通用 / Runway / Wan",
       "file": "assets/prompt-library/video-more.md"
+    },
+    {
+      "id": "P-V33",
+      "title": "香薰蜡烛 360° 环绕",
+      "category": "video-more2",
+      "tags": [
+        "产品",
+        "环绕",
+        "电商",
+        "氛围"
+      ],
+      "models": "Kling / Runway / Wan",
+      "file": "assets/prompt-library/video-more2.md"
+    },
+    {
+      "id": "P-V34",
+      "title": "手冲咖啡拉花特写",
+      "category": "video-more2",
+      "tags": [
+        "美食",
+        "咖啡",
+        "拉花",
+        "特写"
+      ],
+      "models": "Veo / Kling / 即梦",
+      "file": "assets/prompt-library/video-more2.md"
+    },
+    {
+      "id": "P-V35",
+      "title": "舞者剪影（逆光练功房）",
+      "category": "video-more2",
+      "tags": [
+        "舞蹈",
+        "剪影",
+        "逆光",
+        "艺术"
+      ],
+      "models": "Veo / Kling / Seedance",
+      "file": "assets/prompt-library/video-more2.md"
+    },
+    {
+      "id": "P-V36",
+      "title": "雨夜驾车 POV（第一人称）",
+      "category": "video-more2",
+      "tags": [
+        "POV",
+        "驾车",
+        "雨夜",
+        "城市"
+      ],
+      "models": "通用 / Kling / Veo",
+      "file": "assets/prompt-library/video-more2.md"
+    },
+    {
+      "id": "P-V37",
+      "title": "自然纪录片风（鲸鱼跃海）",
+      "category": "video-more2",
+      "tags": [
+        "自然",
+        "鲸鱼",
+        "纪录片",
+        "海洋"
+      ],
+      "models": "Veo / Sora 范本 / 即梦",
+      "file": "assets/prompt-library/video-more2.md"
+    },
+    {
+      "id": "P-V38",
+      "title": "动画角色奔跑（赛璐璐）",
+      "category": "video-more2",
+      "tags": [
+        "动画",
+        "角色",
+        "奔跑",
+        "赛璐璐"
+      ],
+      "models": "Kling / Vidu / 通用",
+      "file": "assets/prompt-library/video-more2.md"
+    },
+    {
+      "id": "P-V39",
+      "title": "生日蜡烛特写",
+      "category": "video-more2",
+      "tags": [
+        "生活",
+        "蜡烛",
+        "特写",
+        "温暖"
+      ],
+      "models": "Kling / Veo / 通用",
+      "file": "assets/prompt-library/video-more2.md"
+    },
+    {
+      "id": "P-V40",
+      "title": "运动鞋广告（慢动作落地）",
+      "category": "video-more2",
+      "tags": [
+        "运动",
+        "慢动作",
+        "广告",
+        "产品"
+      ],
+      "models": "Runway / Kling / Seedance",
+      "file": "assets/prompt-library/video-more2.md"
+    },
+    {
+      "id": "P-V41",
+      "title": "四季变换（同一机位）",
+      "category": "video-more2",
+      "tags": [
+        "四季",
+        "同机位",
+        "延时",
+        "叙事"
+      ],
+      "models": "Kling / 即梦 / Veo",
+      "file": "assets/prompt-library/video-more2.md"
+    },
+    {
+      "id": "P-V42",
+      "title": "城市苏醒延时",
+      "category": "video-more2",
+      "tags": [
+        "延时",
+        "城市",
+        "清晨",
+        "苏醒"
+      ],
+      "models": "通用 / 即梦 / PixVerse",
+      "file": "assets/prompt-library/video-more2.md"
     },
     {
       "id": "P-V01",
